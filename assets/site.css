@@ -294,6 +294,7 @@ footer .big b { font-weight: 500; } footer .big span { font-weight: 200; }
 footer .cols { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--ash); }
 footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
 footer a { text-decoration: none; } footer a:hover { color: var(--cream); }
+footer .social { display: flex; gap: 14px; align-items: center; } footer .social a { display: inline-flex; color: var(--ash); } footer .social a:hover { color: var(--ember, #FF5A1F); }
 
 /* ---------- Motion ---------- */
 .reveal { transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
