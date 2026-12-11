@@ -517,3 +517,32 @@ footer .foot-legal { display: flex; flex-wrap: wrap; justify-content: center; ga
 .chapter.flip .visual.real .device-pair .browser { margin-left: auto; }
 .chapter.flip .visual.real .device-pair .phone { right: auto; left: 0; }
 @media (max-width: 600px) { .chapter .visual.real .device-pair .phone { width: 30%; border-width: 3px; border-radius: 14px; } }
+
+/* Real iPhone frame for our apps' screens (2026-12-11), ported from ascea.ca's site2.css:
+   titanium edge, side buttons, Dynamic Island, status bar, home indicator, all in container units.
+   Ascea's screenshots have no top inset, so the status bar sits above them; Cootastrophe's are
+   full-screen captures with the safe area built in (.iphone.full), so the bar sits over them. */
+.iphone { container-type: inline-size; width: var(--w, 300px); max-width: 100%; padding: 0 1.2%; box-sizing: border-box; }
+.iphone-body { position: relative; border-radius: 16.5cqw; padding: 4.1cqw; background: #101418; box-shadow: 0 0 0 .55cqw #8E959C, 0 0 0 .9cqw #4B5259, 0 4cqw 9cqw -2cqw rgba(4, 10, 14, .55); }
+.iphone-btn { position: absolute; width: .9cqw; background: #5D646B; }
+.iphone-btn.l { left: -1.5cqw; border-radius: .6cqw 0 0 .6cqw; }
+.iphone-btn.r { right: -1.5cqw; border-radius: 0 .6cqw .6cqw 0; top: 40cqw; height: 22cqw; }
+.iphone-btn.a { top: 22cqw; height: 8cqw; } .iphone-btn.v1 { top: 36cqw; height: 15cqw; } .iphone-btn.v2 { top: 54cqw; height: 15cqw; }
+.iphone-screen { position: relative; overflow: hidden; border-radius: 12.6cqw; background: #F5F7F6; aspect-ratio: 393 / 852; }
+.iphone-sb { position: absolute; z-index: 1; inset: 0 0 auto 0; height: 13.8cqw; display: flex; align-items: center; justify-content: space-between; color: #0B1215; font: 600 4.1cqw/1 -apple-system, "SF Pro Text", var(--sans); letter-spacing: -.02em; }
+.iphone-sb > span { width: calc((100% - 31cqw) / 2); display: flex; align-items: center; justify-content: center; gap: 1.3cqw; }
+.iphone-sb > span:first-child { padding-left: 2cqw; box-sizing: border-box; }
+.iphone-sb > span:last-child { padding-right: 2cqw; box-sizing: border-box; }
+.iphone-sb svg { display: block; height: 3.2cqw; width: auto; flex: none; }
+.iphone-sb svg.bat { height: 3.4cqw; }
+.iphone-di { position: absolute; z-index: 1; left: 50%; top: 2.6cqw; transform: translateX(-50%); width: 29.4cqw; height: 8.6cqw; border-radius: 99px; background: #000; }
+.iphone .iphone-screen > img { position: absolute; top: 13.8cqw; left: 50%; transform: translateX(-50%); height: calc(100% - 18.4cqw); width: auto; max-width: none; border: 0; border-radius: 0; box-shadow: none; animation: none; }
+.iphone.full .iphone-screen > img { top: 0; left: 0; transform: none; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.iphone-hi { position: absolute; z-index: 1; left: 50%; bottom: 1.9cqw; transform: translateX(-50%); width: 31cqw; height: 1.2cqw; border-radius: 99px; background: rgba(11, 18, 21, .88); }
+/* Where the frame replaces the old flat phone */
+.device-pair .iphone.phone { border: 0; border-radius: 0; box-shadow: none; padding: 0 .3%; }
+.chapter .visual.real .device-pair .iphone.phone { border: 0; border-radius: 0; }
+@media (max-width: 600px) { .device-pair .iphone.phone, .chapter .visual.real .device-pair .iphone.phone { border: 0; } }
+.phones .iphone { position: absolute; width: clamp(200px, 22vw, 290px); }
+.visual.phone-solo .iphone { width: min(100%, 320px); }
+@media (max-width: 900px) { .phones .iphone { width: 210px; } }
