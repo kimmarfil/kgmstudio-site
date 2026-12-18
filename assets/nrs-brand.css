@@ -1,0 +1,22 @@
+/* NRS Brakes on its case study, in the client's black, steel and off-white (galvanized steel). */
+.t-rblack { background: #24262A; color: #EDEDED; }   /* a lighter black, so the tile reads as a card on the dark page */ .t-rsteel { background: #8E9397; color: #111; } .t-roff { background: #EDEDEA; color: #111; }
+.nrs .nrs-lbl { position: absolute; left: clamp(16px, 2vw, 28px); top: clamp(14px, 1.8vw, 24px); font: 600 11px/1.3 var(--sans, system-ui), sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+
+/* the data behind the finder */
+.nrs-facts { list-style: none; margin: 0; padding: 0; width: min(100%, 420px); display: grid; gap: 0; }
+.nrs-facts li { display: grid; gap: 4px; padding: clamp(12px, 2.2cqw, 18px) 0; border-top: 1px solid rgba(17, 17, 17, .14); }
+.nrs-facts li:last-child { border-bottom: 1px solid rgba(17, 17, 17, .14); }
+.nrs-facts b { font-weight: 500; font-size: clamp(28px, 6.4cqw, 52px); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.nrs-facts span { font-size: clamp(13px, 2.2cqw, 15px); line-height: 1.4; opacity: .7; }
+
+/* catalogue file to search bar */
+.nrs-flow { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.6cqw, 18px); width: min(100%, 1080px); }
+.nrs-flow li { counter-increment: s; position: relative; display: grid; align-content: start; gap: 8px; padding: clamp(14px, 2cqw, 22px); border-radius: 14px; background: rgba(237, 237, 237, .06); box-shadow: inset 0 0 0 1px rgba(237, 237, 237, .14); }
+.nrs-flow li::before { content: "0" counter(s); font-size: 12px; letter-spacing: .06em; opacity: .5; }
+.nrs-flow li:not(:last-child)::after { content: "→"; position: absolute; right: calc(-1 * clamp(10px, 1.6cqw, 18px) / 2 - .4em); top: 50%; transform: translateY(-50%); opacity: .45; font-size: 14px; }
+.nrs-flow b { font-weight: 500; font-size: clamp(16px, 2.2cqw, 20px); letter-spacing: -.01em; }
+.nrs-flow span { font-size: clamp(13px, 1.6cqw, 14px); line-height: 1.45; opacity: .7; }
+@media (max-width: 760px) {
+  .nrs-flow { grid-template-columns: minmax(0, 1fr); }
+  .nrs-flow li:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: calc(-1 * clamp(10px, 1.6cqw, 18px) / 2 - .55em); transform: translateX(50%); }
+}

@@ -1,0 +1,130 @@
+/* kgmstudio v2 home: the full-screen hero (the 3D mark loop) and the case-study layers you step into
+   from the list. Moved from the prototype in brand/kgmstudio/site-redesign/index.html. */
+.k-home { overflow:hidden; height:100%; }
+html.v2:has(.k-home) { overflow:hidden; height:100%; }
+.k-home .mono { font-family:var(--mono); font-size:11px; letter-spacing:.04em; text-transform:uppercase; }
+.k-home .h-main { position:fixed; inset:0; z-index:10; }
+.k-home .hpill { display:inline-flex; align-items:center; height:32px; padding:0 16px; border-radius:99px; font-size:14px; font-weight:300; color:var(--cream); text-decoration:none; border:1px solid transparent; }
+
+    /* ---------- the moving field behind everything ---------- */
+  #field { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  .grain { position:fixed; inset:0; pointer-events:none; opacity:.09; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .vignette { position:fixed; inset:0; pointer-events:none; background:radial-gradient(120% 90% at 50% 40%, transparent 40%, rgba(11,13,20,.65)); }
+
+  /* ---------- intro: the Overlap mark builds, its window opens onto the field ---------- */
+  #intro { position:fixed; inset:0; z-index:60; pointer-events:none; }
+  #intro svg { position:absolute; left:50%; top:50%; width:min(46vmin,420px); height:min(46vmin,420px); transform:translate(-50%,-50%); overflow:visible; }
+  #intro .cover { position:absolute; inset:0; background:var(--night); }
+
+  /* ---------- main layout ---------- */
+  .list { position:absolute; z-index:20; left:28px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; align-items:flex-start; gap:7px; }
+  .list .hpill { height:32px; font-size:14px; background:rgba(185,185,185,.2); border-color:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; opacity:0; transition:opacity .6s var(--out), background-color .2s, border-color .2s; }
+  .list.in .hpill { opacity:1; }
+  .list .hpill:hover, .list .hpill.active { background:transparent; border-color:var(--cream); color:var(--cream); }
+  .list .hpill .k { font-size:10px; color:var(--ash); }
+  .list .label { margin:0 0 6px 4px; color:var(--ash); }
+  /* All work looks like the other pills, as on metalab.com */
+
+  .title { position:absolute; z-index:3; left:clamp(180px,16vw,260px); right:28px; bottom:9vh; font-weight:200; font-size:clamp(56px,9.4vw,160px); line-height:.92; letter-spacing:-.045em; margin:0; pointer-events:none; }
+  .title .line { display:block; overflow:hidden; padding-bottom:.22em; margin-bottom:-.16em; }   /* room for descenders (g, y) inside the rise-in mask */
+  .title .ch { display:inline-block; transform:translateY(105%); }
+  .title .ch.up { transform:none; transition:transform .9s var(--out); }
+  .title .ch.out { transform:translateY(-105%); transition:transform .45s var(--ease); }
+  .title em { font-style:normal; color:var(--ember); }
+
+  .blurb { position:absolute; top:20vh; left:clamp(180px,16vw,260px); width:min(330px,26vw); font-size:15px; font-weight:300; line-height:1.5; color:rgba(247,244,240,.86); opacity:0; transform:translateY(10px); transition:opacity .6s, transform .6s var(--out); }
+  .blurb.in { opacity:1; transform:none; }
+  .meta { position:absolute; left:calc(clamp(180px,16vw,260px) + min(330px,26vw) + 36px); top:20vh; color:var(--ash); line-height:1.9; opacity:0; transition:opacity .6s .1s; }
+  .meta.in { opacity:1; }
+  .read { position:absolute; top:calc(20vh + 132px); left:clamp(180px,16vw,260px); opacity:0; transition:opacity .6s .15s; }
+  .read.in { opacity:1; }
+
+  /* ---------- case studies: one full-screen layer each (studied from metalab.com) ---------- */
+  .cs { position:fixed; inset:0; z-index:5; pointer-events:none; visibility:hidden; }
+  .cs.on { visibility:visible; z-index:6; }
+  .cs.leaving { visibility:visible; }
+  .cs .bg { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity .2s linear; }
+  .cs .bg::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,13,20,.35), rgba(11,13,20,var(--shade)) 55%, rgba(11,13,20,.6)); }
+  .cs .t, .cs .d, .cs .s { position:absolute; opacity:0; transition:opacity .2s linear; }
+  .cs .t { font-weight:200; font-size:clamp(52px,6.4vw,112px); line-height:1; letter-spacing:-.045em; margin:0; white-space:nowrap; }
+  .cs .d { width:240px; font-size:15px; font-weight:300; line-height:1.45; color:rgba(247,244,240,.92); margin:0; }
+  .cs .s { font-size:14px; font-weight:300; line-height:1.45; width:220px; margin:0; }
+  .cs .panel { position:absolute; overflow:hidden; border-radius:8px; background-size:cover; background-position:center;
+    clip-path:inset(100% 0 0 0 round 8px); transition:clip-path .25s cubic-bezier(.4,0,.6,1); }
+  /* in: everything fades up together while sliding the last 40px; the panel wipes in from its right edge */
+  .cs.on .bg { opacity:1; transition:opacity .7s var(--out); }
+  .cs.on .t, .cs.on .d, .cs.on .s { opacity:1; transform:none !important; transition:opacity .7s var(--out), transform .7s var(--out); }
+  .cs.on .panel { clip-path:inset(0 0 0 0 round 8px); transition:clip-path .75s var(--out); }
+  .cs.prep .panel { clip-path:inset(0 0 0 100% round 0); transition:none; }
+  .cs.prep .t, .cs.prep .d, .cs.prep .s, .cs.prep .bg { transition:none; }
+  /* three layouts, rotated (positions measured from metalab.com at 1440x900) */
+  .L1 .t { left:20.8vw; top:52.7vh; transform:translateX(40px); }
+  .L1 .d { left:42.6vw; top:19.2vh; transform:translateX(-40px); }
+  .L1 .s { left:59vw; top:calc(52.7vh + clamp(52px,6.4vw,112px) + 14px); transform:translateY(-40px); }
+  .L1 .panel { left:73.3vw; top:42.3vh; width:min(25vw, 54vh * .727); aspect-ratio:360/495; }
+  /* All work: our ember gradient, the title, a short line at the top centre, and the logo wall card (Metalab's layout) */
+  .cs-all .bg { background:radial-gradient(90% 75% at 50% 112%, rgba(255,90,31,.55), rgba(154,53,16,.28) 42%, rgba(22,25,34,.9) 72%), #0B0D14; }
+  .cs-all .bg::after { display:none; }
+  .cs-all .t { left:9.5vw; top:52.7vh; }
+  .cs-all .d { left:0; right:0; width:auto; top:9.5vh; text-align:center; font-size:14px; transform:translateY(-20px); }
+  .cs-all .panel { left:73.3vw; top:42.3vh; width:min(25vw, 54vh * .727); aspect-ratio:auto; bottom:0; }
+  .L2 .t { left:31.7vw; top:69.2vh; transform:translateX(-40px); }
+  .L2 .d { left:75.4vw; bottom:4vh; transform:translateY(40px); }
+  .L2 .s { left:26.3vw; top:14.8vh; transform:translateY(-40px); }
+  .L2 .panel { left:52vw; top:13vh; width:min(40vw, 50vh * 1.6); aspect-ratio:576/360; }
+  .L3 .t { right:3vw; top:52.7vh; transform:translateX(40px); text-align:right; }
+  .L3 .d { left:37.2vw; top:19.2vh; transform:translateX(40px); }
+  .L3 .s { left:59vw; top:90vh; transform:translateY(40px); }
+  .L3 .panel { left:17vw; top:42vh; width:min(31vw, 50vh * .99); aspect-ratio:446/450; }
+  /* Tummytape: the panel sits right so the real tape on the belly in the background stays visible */
+  #cs-tummy .t { right:auto; left:20.8vw; top:17vh; text-align:left; }
+  #cs-tummy .d { left:64vw; top:21vh; }
+  #cs-tummy .panel { left:64vw; top:36vh; }
+  #cs-tummy .s { left:20.8vw; top:90vh; }
+  .cs .go { position:absolute; inset:0; pointer-events:none; }
+  .home { transition:opacity .35s var(--out); }
+  body.viewing .home { opacity:0; }
+  body.viewing #field { opacity:.0; }
+  #field { transition:opacity .5s; }
+  #hero { position:fixed; inset:0; z-index:1; pointer-events:none; transition:opacity .5s; background:#0B0D14 url(v2/hero/mark-loop-poster.jpg) center/cover; }  /* drawn in the first frame, before the video is */
+  #hero video { width:100%; height:100%; object-fit:cover; display:block; }
+  #hero::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(11,13,20,.55), rgba(11,13,20,0) 45%), linear-gradient(0deg, rgba(11,13,20,.6), rgba(11,13,20,0) 40%); }
+  body.viewing #hero { opacity:0; }
+
+  /* home state: headline + studio line + live ticker */
+  .ticker { position:absolute; left:0; right:0; bottom:28px; overflow:hidden; white-space:nowrap; color:var(--ash); opacity:0; transition:opacity .8s; mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+  .ticker.in { opacity:1; }
+  .ticker .track { display:inline-flex; gap:48px; animation:tick 42s linear infinite; }
+  .ticker .track span::before { content:""; display:inline-block; width:6px; height:6px; margin-right:12px; border-radius:2px; background:var(--ember); vertical-align:middle; }
+  @keyframes tick { to { transform:translateX(-50%); } }
+  .hint { position:absolute; left:28px; bottom:74px; color:var(--ash); opacity:0; transition:opacity .6s; }
+  .hint.in { opacity:1; }
+
+  /* ---------- small screens ---------- */
+  @media (max-width: 1100px) and (min-width: 761px) { .meta { display:none; } }
+  @media (max-width: 760px) {
+    /* phones, as on metalab.com: every piece of work stacked down the left under the words (there are only a few) */
+    .list { top:auto; bottom:12vh; left:16px; right:16px; transform:none; gap:5px; }   /* as on metalab.com: the list ends about an eighth of the screen above the bottom */
+    .list .hpill { height:32px; padding:0 15px; font-size:15px; }
+    .list .label { display:none; }
+    .blurb { display:none; }   /* phones: the headline and the work only, as on metalab.com */
+    /* short phones: one column would run into the words, so the pills wrap across the width */
+    @media (max-height: 760px) { .list { flex-direction:row; flex-wrap:wrap; } }
+    .title { left:16px; right:16px; bottom:auto; top:15vh; font-size:clamp(48px,15vw,80px); }
+    .blurb { left:16px; top:calc(15vh + 2 * clamp(48px,15vw,80px)); width:auto; right:16px; font-size:14px; }
+    .meta, .read { display:none; }
+    .cs .t { left:16px !important; right:16px !important; top:14vh !important; text-align:left !important; font-size:clamp(44px,13vw,64px); white-space:normal; }
+    .cs .d { left:16px !important; right:16px; top:calc(14vh + 2 * clamp(44px,13vw,64px)) !important; bottom:auto !important; width:auto; }
+    .cs .s { display:none; }
+    .cs .panel { left:16px !important; right:16px; top:auto !important; bottom:70px; width:auto !important; height:34vh; aspect-ratio:auto !important; }
+    .ticker { display:none; } .hint { display:none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #hero video { display:none; } #hero { background:#0B0D14 url(v2/hero/mark-loop-poster.jpg) center/cover; }
+    *, *::before, *::after { transition-duration:.01ms !important; animation:none !important; }
+  }
+/* arriving from another page: everything already in place, no fades or rises */
+body.settled .list .hpill, body.settled .blurb, body.settled .title .ch, body.settled .meta, body.settled .read, body.settled .ticker, body.settled .hint { transition:none !important; }
+/* the intro's dark cover only exists for the very first visit: hidden from the first frame otherwise */
+html.seen #intro, html.pt-strip #intro, html.pt-menu #intro, html.pt-grown #intro { display:none; }

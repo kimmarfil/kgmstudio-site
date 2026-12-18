@@ -1,0 +1,47 @@
+/* All work (work/index.html), after metalab.com/work: a big line, filter pills, then one hairline row per case
+   study (logo, what we did, tags). Hovering a row lightens it and shows the home page's scene card for that
+   brand (its gradient photo with the case study's cover on it); clicking grows that card into the case study. */
+.k-work main > .wk { padding: 0 var(--pad); color: var(--cream); }
+.wk-head { padding: clamp(150px, 15vw, 230px) 0 clamp(50px, 5vw, 80px); }
+.wk-head h1 { margin: 0; max-width: 17ch; font-weight: 200; font-size: clamp(42px, 6.2vw, 110px); line-height: 1.02; letter-spacing: -.05em; }
+.wk-head .dash { display: inline-block; width: 1.2em; height: .045em; background: currentColor; vertical-align: .3em; margin: 0 .08em; }
+.wk-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: clamp(40px, 5vw, 80px); }
+.wk-filter .lbl { font-size: 12px; color: var(--cream); margin-right: 6px; }
+.wk-filter button { font: 400 12px/1 var(--sans); color: var(--cream); background: #23262E; border: 0; border-radius: 999px; padding: 8px 13px; cursor: pointer; transition: background .25s, color .25s; }
+.wk-filter button:hover { background: #343844; }
+.wk-filter button.on { background: var(--cream); color: var(--night); }
+
+.wk-list { list-style: none; margin: 0 calc(-1 * var(--pad)); padding: 0; border-top: 1px solid rgba(247, 244, 240, .12); }
+.wk-list li { border-bottom: 1px solid rgba(247, 244, 240, .12); transition: opacity .4s; }
+.wk-list li.out { display: none; }
+.wk-list a { position: relative; display: grid; grid-template-columns: 16% 30% 22% 1fr 140px; gap: 0 clamp(16px, 2vw, 32px); align-items: start;
+  min-height: 150px; padding: 30px var(--pad); color: var(--cream); text-decoration: none; transition: background .35s; }
+.wk-list a:hover, .wk-list a:focus-visible { background: #16181F; outline: none; }
+.wk-list .logo { display: flex; align-items: center; min-height: 30px; }
+.wk-list .logo img { display: block; width: auto; max-width: 100%; filter: brightness(0) invert(1); }
+.wk-list .logo .coot { font: 400 24px/1 Lilita, sans-serif; }
+.wk-list .logo .txt { font: 300 22px/1 var(--sans); letter-spacing: -.03em; }
+.wk-list .line { font-size: 14px; line-height: 1.5; color: var(--cream); max-width: 40ch; }
+.wk-list .tags { display: grid; gap: 8px; font-size: 12px; color: var(--ash); }
+.wk-list .go { justify-self: end; font-size: 13px; border-bottom: 1px solid currentColor; padding-bottom: 2px; opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .4s var(--out); }
+.wk-list a:hover .go, .wk-list a:focus-visible .go { opacity: 1; transform: none; }
+/* the scene card: as on the home page, the brand's gradient photo with the case study's own cover on it */
+.wk-list .pic { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; margin: -4px 0;
+  opacity: 0; transform: scale(.94); transition: opacity .35s, transform .6s var(--out); }
+.wk-list a:hover .pic, .wk-list a:focus-visible .pic, .wk-list li.pick .pic { opacity: 1; transform: none; }
+.wk-list li.pick .pic { transition: none; }
+.wk-list li.pick a { background: #16181F; }
+.wk-list .pic .bg { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scale(1.08); transition: transform 1.2s var(--out); }
+.wk-list a:hover .pic .bg { transform: none; }
+.wk-list .pic .card { position: absolute; left: 50%; top: 50%; width: 62%; aspect-ratio: 16 / 9; translate: -50% -50%; border-radius: 5px; background-size: cover; background-position: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+
+@media (max-width: 860px) {
+  .wk-list a { grid-template-columns: 1fr; gap: 12px; min-height: 0; padding: 26px var(--pad); }
+  .wk-list .pic { order: -1; opacity: 1; transform: none; margin: 0 0 6px; }
+  .wk-list .pic .bg { transform: none; }
+  .wk-list .tags { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .wk-list .go { justify-self: start; opacity: 1; transform: none; }
+}
+@font-face { font-family: Lilita; src: url(coot-lilita.woff2) format('woff2'); font-display: swap; }
+@media (prefers-reduced-motion: reduce) { .wk-list .pic, .wk-list .pic .bg, .wk-list .go { transition: none; } }

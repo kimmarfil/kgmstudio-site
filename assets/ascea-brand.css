@@ -1,0 +1,181 @@
+/* Ascea's brand, shown live on its case study (the way Metalab's Suno page shows Suno's):
+   the logo drawn from its construction lines, a story typed with the skills Ascea suggests,
+   the palette moving, and the things students log rolling past. Fonts are Ascea's own (Outfit, Inter). */
+@font-face { font-family: "AsceaOutfit"; src: url("v2/fonts/outfit-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "AsceaOutfit"; src: url("v2/fonts/outfit-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "AsceaInter"; src: url("v2/fonts/inter-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+.ab { --ink: #0B1A20; --mint: #2FD6A3; --teal: #16A394; --cloud: #F4F7F5; font-family: "AsceaInter", system-ui, sans-serif; }
+.ab .ab-lbl { position: absolute; left: clamp(16px, 2vw, 28px); top: clamp(14px, 1.8vw, 24px); font: 500 11px/1.3 "AsceaInter", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+
+/* 1. the logo, drawn: grid, centre lines and points, then the two ribbons, then the name */
+.t-cloud { background: #EAF2EE; color: #0B1A20; }
+.ab-logo { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2cqw, 30px); width: 100%; }
+.ab-logo svg { width: min(30cqw, 340px); height: auto; overflow: visible; }
+.ab-logo .g line { stroke: #0B1A20; stroke-opacity: .09; stroke-width: 1; }
+.ab-logo .g { animation: ab-grid 10s linear infinite; }
+.ab-logo .c path { fill: none; stroke: #0B1A20; stroke-width: 1.4; stroke-dasharray: 241; animation: ab-c 10s cubic-bezier(.65, 0, .35, 1) infinite; }
+.ab-logo .c .ring { stroke-dasharray: 233; }
+.ab-logo .n > * { fill: #0B1A20; transform-box: fill-box; transform-origin: center; animation: ab-n 10s cubic-bezier(.34, 1.56, .64, 1) infinite; }
+.ab-logo .n > :nth-child(2) { animation-delay: .08s; } .ab-logo .n > :nth-child(3) { animation-delay: .16s; }
+.ab-logo .n > :nth-child(4) { animation-delay: .24s; } .ab-logo .n > :nth-child(5) { animation-delay: .32s; }
+.ab-logo .s path { fill: none; }
+/* one ribbon: it rises up the left side (in front, square end while it moves), folds over at the top
+   (the round end appears only there), then runs down the right side behind itself */
+.ab-logo .s .a, .ab-logo .s .b { stroke-dasharray: 241; }
+.ab-logo .s .a { animation: ab-up 10s linear infinite; }
+.ab-logo .s .f { animation: ab-fold 10s linear infinite; }
+.ab-logo .s .b { animation: ab-down 10s linear infinite; }
+.ab-word { font: 600 clamp(54px, 15cqw, 190px)/1 "AsceaOutfit", system-ui, sans-serif; letter-spacing: -.035em; display: flex; }
+.ab-word span { display: inline-block; animation: ab-l 10s cubic-bezier(.22, 1, .36, 1) infinite; }
+.ab-word span:nth-child(2) { animation-delay: .07s; } .ab-word span:nth-child(3) { animation-delay: .14s; }
+.ab-word span:nth-child(4) { animation-delay: .21s; } .ab-word span:nth-child(5) { animation-delay: .28s; }
+@keyframes ab-grid { 0% { opacity: 0 } 8%, 88% { opacity: 1 } 96%, 100% { opacity: 0 } }
+@keyframes ab-c { 0%, 6% { stroke-dashoffset: 241; opacity: 1 } 20%, 40% { stroke-dashoffset: 0; opacity: 1 } 48%, 88% { stroke-dashoffset: 0; opacity: .22 } 96%, 100% { stroke-dashoffset: 0; opacity: 0 } }
+@keyframes ab-n { 0%, 10% { transform: scale(0) } 16%, 40% { transform: scale(1); opacity: 1 } 48%, 88% { transform: scale(1); opacity: .25 } 96%, 100% { transform: scale(1); opacity: 0 } }
+@keyframes ab-up { 0%, 24% { stroke-dashoffset: 241; animation-timing-function: cubic-bezier(.5, 0, .85, .55) } 32.5%, 100% { stroke-dashoffset: 0 } }
+@keyframes ab-fold { 0%, 32.5% { opacity: 0 } 32.55%, 100% { opacity: 1 } }
+@keyframes ab-down { 0%, 32.5% { stroke-dashoffset: 241; animation-timing-function: cubic-bezier(.15, .45, .45, 1) } 42%, 100% { stroke-dashoffset: 0 } }
+/* the ribbon fades out as one piece: fading each band on its own showed the overlaps as two separate parts */
+.ab-logo .s { animation: ab-whole 10s linear infinite; }
+@keyframes ab-whole { 0%, 90% { opacity: 1 } 97%, 100% { opacity: 0 } }
+@keyframes ab-l { 0%, 46% { transform: translateY(.5em); opacity: 0 } 54%, 90% { transform: none; opacity: 1 } 97%, 100% { transform: none; opacity: 0 } }
+
+/* 2. a story typed, then the skills and hours Ascea suggests */
+.t-ink { background: #10262D; color: #F4F7F5; }
+.ab-type { width: min(100%, 760px); padding: clamp(40px, 6cqw, 80px) 0; }
+.ab-q { margin: 0 0 clamp(22px, 3cqw, 40px); font: 500 clamp(28px, 5.4cqw, 62px)/1.1 "AsceaOutfit", system-ui, sans-serif; letter-spacing: -.03em; min-height: 2.2em; }
+.ab-q .cur { display: inline-block; width: .07em; height: .95em; margin-left: .06em; vertical-align: -.1em; background: var(--mint); border-radius: 2px; animation: ab-blink 1s steps(1) infinite; }
+@keyframes ab-blink { 50% { opacity: 0 } }
+.ab-chips { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; min-height: 44px; }
+.ab-chips small { width: 100%; font: 500 12px/1 "AsceaInter", system-ui, sans-serif; color: rgba(244, 247, 245, .55); margin-bottom: 4px; opacity: 0; transition: opacity .4s; }
+.ab-chips b { font: 500 clamp(13px, 1.6cqw, 16px)/1 "AsceaInter", system-ui, sans-serif; padding: .75em 1.1em; border-radius: 999px; color: #0B1A20; transform: translateY(14px) scale(.8); opacity: 0; transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), opacity .3s; }
+.ab-chips b:nth-of-type(1) { background: #2FD6A3; } .ab-chips b:nth-of-type(2) { background: #B8A8FF; }
+.ab-chips b:nth-of-type(3) { background: #FFC93C; } .ab-chips b:nth-of-type(4) { background: #FFB3AD; }
+.ab-type.on .ab-chips small { opacity: 1; }
+.ab-type.on .ab-chips b { transform: none; opacity: 1; }
+
+/* 3. the palette, moving, with the colours named beside it */
+.ab-colour { position: relative; width: 100%; min-height: clamp(380px, 46cqw, 720px); display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); overflow: hidden; border-radius: inherit; }
+.ab-colour .field { position: relative; overflow: hidden; background: var(--c2, #16A394); transition: background .9s cubic-bezier(.65, 0, .35, 1); }
+.ab-colour .field i { position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; filter: blur(clamp(30px, 6cqw, 90px)); transition: background .9s cubic-bezier(.65, 0, .35, 1); }
+.ab-colour .field i:nth-child(1) { background: var(--c2); left: -10%; top: -20%; animation: ab-b1 13s ease-in-out infinite alternate; }
+.ab-colour .field i:nth-child(2) { background: var(--c3); right: -14%; top: 10%; animation: ab-b2 11s ease-in-out infinite alternate; }
+.ab-colour .field i:nth-child(3) { background: var(--c3); left: 18%; bottom: -34%; animation: ab-b3 15s ease-in-out infinite alternate; }
+.ab-colour .field i:nth-child(4) { background: var(--c1); right: 8%; bottom: -30%; width: 40%; animation: ab-b1 9s ease-in-out infinite alternate-reverse; }
+@keyframes ab-b1 { to { transform: translate(28%, 22%) scale(1.15) } }
+@keyframes ab-b2 { to { transform: translate(-30%, 18%) scale(.85) } }
+@keyframes ab-b3 { to { transform: translate(24%, -26%) scale(1.2) } }
+.ab-colour .field p { position: absolute; left: 8%; top: 50%; transform: translateY(-50%); margin: 0; z-index: 1; font: 600 clamp(36px, 7.4cqw, 112px)/1 "AsceaOutfit", system-ui, sans-serif; letter-spacing: -.04em; color: #fff; text-shadow: 0 2px 40px rgba(11, 26, 32, .18); }
+.ab-colour .sw { display: grid; grid-template-rows: 1fr 3fr; min-height: 0; }
+.ab-colour .sw ul { list-style: none; margin: 0; padding: 0; }
+.ab-colour .fix { display: grid; position: relative; z-index: 1; }
+.ab-colour .win { position: relative; overflow: hidden; }
+.ab-colour .strip { position: absolute; inset: 0; display: flex; flex-direction: column; transform: translateY(calc(var(--n, 0) * -100%)); transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
+.ab-colour .strip.jump { transition: none; }
+.ab-colour .strip li { flex: 0 0 33.3334%; }
+.ab-colour li { display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(10px, 1.4cqw, 20px); font: 500 clamp(10px, 1.05cqw, 12px)/1.35 "AsceaInter", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.ab-colour li span { opacity: .7; letter-spacing: .02em; }
+
+/* 4. what students log, rolling past */
+.t-mintsoft { background: #DDF5EC; color: #0B1A20; }
+.ab-roll { position: relative; width: 100%; height: 100%; min-height: clamp(360px, 40cqw, 640px); overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.ab-roll ul { list-style: none; margin: 0; padding: 0 0 0 clamp(16px, 8cqw, 90px); animation: ab-roll 26s linear infinite; }
+.ab-roll li { font: 500 clamp(30px, 7cqw, 76px)/1.12 "AsceaOutfit", system-ui, sans-serif; letter-spacing: -.035em; white-space: nowrap; }
+.ab-roll li:nth-child(3n+2) { color: #16A394; }
+@keyframes ab-roll { to { transform: translateY(-50%) } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-logo *, .ab-word span, .ab-colour .field i, .ab-roll ul, .ab-q .cur { animation: none !important; }
+}
+@media (max-width: 860px) {
+  .ab-logo { flex-direction: column; }
+  .ab-logo svg { width: 46cqw; }
+  .ab-colour { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+  .ab-colour .field { min-height: 320px; }
+  .ab-colour .sw { grid-template-rows: none; grid-template-columns: 1fr 3fr; height: 110px; }
+  .ab-colour .strip { flex-direction: row; transform: translateX(calc(var(--n, 0) * -100%)); }
+}
+
+/* the brand pair is shorter than the product pairs */
+.cs-pair.ab .cs-tile { min-height: clamp(340px, 34vw, 600px); }
+.ab-roll { min-height: 0; position: absolute; inset: calc(clamp(14px, 1.8vw, 24px) + 28px) 0 0; }   /* starts under the label, so the faded words never pass beneath it */
+
+/* Brand film: a cover until it is clicked, as on Metalab's Suno page. The cover is live (moving glows behind the
+   mark and the line); over the film the cursor becomes a round play button, then a pause button while it plays. */
+.cs-film { position: relative; cursor: none; outline: none; }
+.cs-film video { display: block; }
+.film-cover { position: absolute; inset: 0; z-index: 2; overflow: hidden; background: #050D14; display: grid; place-items: center; transition: opacity .5s ease, visibility .5s; }
+.cs-film.playing .film-cover { opacity: 0; visibility: hidden; }
+.film-cover .g { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .75; }
+.film-cover .g1 { width: 55%; aspect-ratio: 1; background: #16A394; left: -10%; top: -20%; animation: fc-a 14s ease-in-out infinite alternate; }
+.film-cover .g2 { width: 45%; aspect-ratio: 1; background: #2FD6A3; right: -8%; bottom: -25%; opacity: .55; animation: fc-b 17s ease-in-out infinite alternate; }
+.film-cover .g3 { width: 35%; aspect-ratio: 1; background: #5ED8F0; left: 40%; top: 35%; opacity: .35; animation: fc-c 12s ease-in-out infinite alternate; }
+@keyframes fc-a { to { transform: translate(35%, 30%) scale(1.15); } }
+@keyframes fc-b { to { transform: translate(-40%, -25%) scale(.9); } }
+@keyframes fc-c { to { transform: translate(-60%, -40%) scale(1.3); } }
+.film-title { position: relative; display: grid; justify-items: center; gap: clamp(12px, 2vw, 28px); }
+.film-title svg { width: clamp(64px, 8vw, 140px); height: auto; }
+.film-title p { margin: 0; font-family: "AsceaOutfit", sans-serif; font-weight: 500; color: #F2FBF8; letter-spacing: -.02em; line-height: 1; font-size: clamp(34px, 6.4vw, 120px); }
+.film-title em { font-style: normal; color: #8CF5D6; }
+.film-meta { position: absolute; left: clamp(16px, 2.4vw, 40px); bottom: clamp(14px, 2vw, 34px); font: 500 13px/1 "AsceaOutfit", sans-serif; letter-spacing: .02em; color: rgba(242, 251, 248, .7); }
+.film-cursor { position: absolute; z-index: 3; left: 0; top: 0; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: #fff; pointer-events: none;
+  transform: translate(var(--x, -200px), var(--y, -200px)) scale(var(--s, 0)); transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.film-cursor::before { content: ""; position: absolute; inset: 0; margin: auto; width: 26px; height: 30px; background: #0B1A20; clip-path: polygon(14% 0, 100% 50%, 14% 100%); }
+.cs-film.playing .film-cursor::before { width: 22px; height: 26px; clip-path: none; background: linear-gradient(90deg, #0B1A20 0 34%, transparent 34% 66%, #0B1A20 66%); }
+.cs-film.hover .film-cursor { --s: 1; }
+/* touch screens: no hover, so the play button sits in the middle of the cover */
+.film-tap { display: none; }
+@media (hover: none) {
+  .cs-film { cursor: pointer; } .film-cursor { display: none; }
+  .film-tap { display: block; position: absolute; right: 14px; bottom: 14px; width: 52px; height: 52px; border-radius: 50%; background: #fff; }
+  .film-tap::before { content: ""; position: absolute; inset: 0; margin: auto; width: 15px; height: 18px; transform: translateX(1px); background: #0B1A20; clip-path: polygon(14% 0, 100% 50%, 14% 100%); }
+}
+.cs-film:focus-visible { outline: 2px solid #8CF5D6; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .film-cover .g { animation: none; } .film-cursor { transition: none; } }
+
+/* Sound button, as on Metalab's Suno film: a frosted pill centred near the bottom, shown only while the film plays
+   (and only once the film has a soundtrack: the figure carries data-sound). The film starts with sound on. */
+.film-sound { position: absolute; z-index: 4; left: 50%; bottom: clamp(16px, 3.6%, 46px); transform: translateX(-50%); width: 80px; height: 47px; padding: 0 16px;
+  border: 0; border-radius: 50px; background: rgba(185, 185, 185, .2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; cursor: pointer;
+  display: none; align-items: center; justify-content: center; }
+.cs-film[data-sound].playing .film-sound { display: flex; }
+.film-sound svg { width: 28px; height: 28px; stroke-width: 1.6; }
+.film-sound .off, .cs-film.muted .film-sound .on { display: none; }
+.cs-film.muted .film-sound .off { display: inline; }
+.film-sound:focus-visible { outline: 2px solid #8CF5D6; outline-offset: 3px; }
+@media (max-width: 860px) {   /* the film is only about 220px tall on a phone: a smaller pill, still easy to tap */
+  .film-sound { width: 56px; height: 34px; padding: 0 12px; bottom: 12px; }
+  .film-sound svg { width: 20px; height: 20px; }
+}
+
+/* the cover is the film's own last frame (logo, ascea.ca, App Store), so the end of the film meets the cover again */
+.film-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 1b. the logo film (ascea-logo.js): full tile, 16:9, like Suno's; the label turns white over the photos */
+.cs-wide .cs-tile.ab-lf { aspect-ratio: 16 / 9; padding: 0; overflow: hidden; }
+.ab-lfilm, .ab-lfilm svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ab-lf .ab-lbl { z-index: 1; transition: color .2s; }
+.ab-lf.on-photo .ab-lbl { color: #F4F7F5; opacity: .85; }
+.ab-lfilm .lf-photos, .ab-lfilm .lf-ticker { position: absolute; inset: 0; pointer-events: none; }
+.ab-lfilm .lf-photos { visibility: hidden; }
+.ab-lfilm.on-photo .lf-photos { visibility: visible; }
+.ab-lfilm .lf-photos::after { content: ''; position: absolute; inset: 0; background: rgba(4, 34, 31, .34); }
+.ab-lfilm .lf-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; will-change: transform; }
+.ab-lfilm .lf-photos img.on { opacity: 1; }
+.ab-lfilm svg { z-index: 1; }
+.ab-lfilm .lf-ticker { z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(8px, 1.4cqw, 18px) 0; opacity: 0; color: #F4F7F5; overflow: hidden; }
+.ab-lfilm.on-photo .lf-ticker { opacity: .9; }
+.ab-lfilm .lf-ticker p { display: flex; margin: 0; white-space: pre; font: 500 clamp(9px, .85cqw, 13px)/1 "AsceaInter", system-ui, sans-serif; letter-spacing: .16em; }
+.ab-lfilm .lf-ticker span { flex: none; animation: lf-tk 40s linear infinite; }
+.ab-lfilm .lf-ticker p + p span { animation-direction: reverse; }
+@keyframes lf-tk { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .ab-lfilm .lf-ticker span { animation: none; } }
+/* Wide screens (wider than 2.2 to 1): the film box is the screen's height, so "cover" would cut the top and bottom of every
+   phone in the film. Show the whole film instead (and its cover, so the end frame matches), on the film's own
+   navy, with a soft fade at the sides so frames that run to the edge (the photo wall) blend in. */
+@media (min-aspect-ratio: 11/5) {   /* wide screens only: a maximised browser on a normal 16:9 or 16:10 screen is about 1.8 to 2.0 */
+  .cs-film, .cs-film .film-cover { background: #050E19; }
+  .cs-film video, .cs-film .film-cover img { object-fit: contain;
+    -webkit-mask-image: linear-gradient(to right, transparent calc(50% - 88.89vh), #000 calc(50% - 88.89vh + 7vh), #000 calc(50% + 88.89vh - 7vh), transparent calc(50% + 88.89vh));
+            mask-image: linear-gradient(to right, transparent calc(50% - 88.89vh), #000 calc(50% - 88.89vh + 7vh), #000 calc(50% + 88.89vh - 7vh), transparent calc(50% + 88.89vh)); }
+}

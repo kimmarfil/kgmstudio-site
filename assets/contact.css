@@ -1,0 +1,45 @@
+/* Contact, after metalab.com/contact: one screen. The big line and a short note on the left, a quiet form on the
+   right with underline-only fields, and small links at the bottom; the site's big footer is left off this page. */
+body.k-contact .vfoot { display: none; }
+.ct { min-height: 100svh; box-sizing: border-box; padding: clamp(110px, 13vh, 150px) var(--pad) 28px;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; column-gap: clamp(40px, 8vw, 140px); row-gap: 48px; }
+.ct-say h1 { margin: 0 0 clamp(36px, 6vh, 64px); font-weight: 200; font-size: clamp(56px, 7.4vw, 128px); line-height: .95; letter-spacing: -.055em; color: var(--cream); }
+.ct-say p { max-width: 30em; margin: 0 0 18px; font-size: 16px; font-weight: 300; line-height: 1.5; color: rgba(247, 244, 240, .86); }
+.ct-say .ct-q { color: var(--cream); font-weight: 400; }
+.ct-say a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.ct-say a:hover { color: var(--ember); }
+.ct-copy { margin-left: 6px; padding: 3px 10px; border: 0; border-radius: 99px; background: #23262E; color: var(--cream); font-size: 12px; line-height: 1.4; font-family: inherit; cursor: pointer; }
+.ct-copy:hover { background: #30343E; }
+.ct-copied { min-height: 1.5em; font-size: 13px !important; color: var(--ash) !important; }
+.ct-form { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(24px, 3vw, 48px); row-gap: clamp(28px, 4.5vh, 44px); align-content: start; }
+.ct-form .wide { grid-column: 1 / -1; }
+.f { display: grid; gap: 10px; }
+.f span { font-size: 13px; color: var(--ash); }
+.f input, .f select, .f textarea { width: 100%; box-sizing: border-box; padding: 0 0 12px; border: 0; border-bottom: 1px solid rgba(247, 244, 240, .22); border-radius: 0;
+  background: transparent; color: var(--cream); font: 300 16px/1.4 var(--sans, Lexend), sans-serif; font-family: inherit; outline: none; transition: border-color .25s; }
+.f select { appearance: none; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23F7F4F0' stroke-width='1.5'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") right 2px top 6px no-repeat; }
+.f select option { background: #161922; color: var(--cream); }
+.f textarea { resize: vertical; min-height: 7.5em; }
+.f input::placeholder, .f textarea::placeholder { color: rgba(247, 244, 240, .38); }
+.f input:focus, .f select:focus, .f textarea:focus { border-bottom-color: var(--cream); }
+.f [aria-invalid="true"] { border-bottom-color: var(--ember); }
+.hp { position: absolute; left: -9999px; }
+.ct-send { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.ct-note { margin: 0; font-size: 13px; color: var(--ash); }
+.ct-note a { color: var(--ash); }
+.ct-send button { padding: 11px 22px; border: 0; border-radius: 99px; background: var(--cream); color: var(--night); font-size: 14px; line-height: 1; font-family: inherit; cursor: pointer; transition: background .25s, color .25s; }
+.ct-send button:hover { background: var(--ember); color: var(--cream); }
+.ct-send button:disabled { opacity: .5; cursor: default; }
+.ct-status { min-height: 1.4em; margin: -12px 0 0; font-size: 14px; color: var(--cream); }
+.ct-status.err { color: var(--flare, #FF9A5C); }
+.ct-foot { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, max-content); gap: 0 clamp(60px, 10vw, 180px); align-items: end; }
+.ct-foot div { display: grid; gap: 6px; }
+.ct-foot a, .ct-foot span { font-size: 13px; color: rgba(247, 244, 240, .8); text-decoration: none; }
+.ct-foot a:hover { color: var(--cream); }
+@media (max-width: 860px) {
+  .ct { grid-template-columns: 1fr; grid-template-rows: none; padding-top: 110px; row-gap: 56px; }
+  .ct-form { grid-template-columns: 1fr; }
+  .ct-send { flex-direction: column-reverse; align-items: stretch; }
+  .ct-send button { padding: 15px; }
+  .ct-foot { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+}

@@ -1,0 +1,43 @@
+/* Modulus on its case study, in the client's greys: off-black #2A2A2A, off-white #F2F2F2, light #E8E8E8, mid #8C8C8C. */
+.t-mdark { background: #2E2E2E; color: #F2F2F2; }   /* a touch lighter than the client's off-black, so it reads as a card on our dark page */
+.t-mlight { background: #F2F2F2; color: #2A2A2A; } .t-mgrey { background: #8C8C8C; color: #111; } .t-mpale { background: #E8E8E8; color: #2A2A2A; }
+.mo .mo-lbl { position: absolute; left: clamp(16px, 2vw, 28px); top: clamp(14px, 1.8vw, 24px); font: 600 11px/1.3 var(--sans, system-ui), sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+
+/* the technical drawings, drawn line by line */
+.mo-draw { list-style: none; margin: 0; padding: 0; width: min(100%, 1120px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.6cqw, 22px); align-items: end; }
+.mo-draw li { display: grid; gap: 14px; justify-items: center; }
+.mo-draw svg { width: 100%; height: clamp(180px, 30cqw, 420px); overflow: visible; }
+.mo-draw path { fill: none; stroke: #2A2A2A; stroke-width: 1.15px; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0s; }
+.mo-draw li.on path { stroke-dashoffset: 0; transition: stroke-dashoffset 2.6s cubic-bezier(.45, .05, .35, 1); }
+.mo-draw span { font: 500 11px/1.3 var(--sans), sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #2A2A2A; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; white-space: nowrap; }
+.mo-draw span i { font-style: normal; opacity: .5; margin-right: .6em; }
+.mo-draw li.on span { opacity: 1; transform: none; transition: opacity .6s 2.2s, transform .6s 2.2s; }
+@media (max-width: 760px) { .mo-draw { grid-template-columns: repeat(5, minmax(0, 1fr)); } .mo-draw svg { height: 46cqw; } .mo-draw span { font-size: 8px; letter-spacing: .04em; white-space: normal; text-align: center; } .mo-draw span i { display: block; margin: 0; } }
+
+/* the inquiry path: wishlist to the right people */
+.mo-flow { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.6cqw, 18px); width: min(100%, 1080px); }
+.mo-flow li { counter-increment: s; position: relative; display: grid; align-content: start; gap: 8px; padding: clamp(14px, 2cqw, 22px); border-radius: 4px; background: rgba(242, 242, 242, .05); box-shadow: inset 0 0 0 1px rgba(242, 242, 242, .14); }
+.mo-flow li::before { content: "/0" counter(s); font-size: 12px; letter-spacing: .06em; opacity: .5; }
+.mo-flow li:not(:last-child)::after { content: "→"; position: absolute; right: calc(-1 * clamp(10px, 1.6cqw, 18px) / 2 - .4em); top: 50%; transform: translateY(-50%); opacity: .45; font-size: 14px; }
+.mo-flow b { font-weight: 500; font-size: clamp(16px, 2.2cqw, 20px); letter-spacing: -.01em; }
+.mo-flow span { font-size: clamp(13px, 1.6cqw, 14px); line-height: 1.45; opacity: .7; }
+@media (max-width: 760px) {
+  .mo-flow { grid-template-columns: minmax(0, 1fr); }
+  .mo-flow li:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: calc(-1 * clamp(10px, 1.6cqw, 18px) / 2 - .55em); transform: translateX(50%); }
+}
+
+/* facts beside the phone */
+.mo-facts { list-style: none; margin: 0; padding: 0; width: min(100%, 420px); display: grid; }
+.mo-facts li { display: grid; gap: 4px; padding: clamp(12px, 2.2cqw, 18px) 0; border-top: 1px solid rgba(42, 42, 42, .16); }
+.mo-facts li:last-child { border-bottom: 1px solid rgba(42, 42, 42, .16); }
+.mo-facts b { font-weight: 500; font-size: clamp(28px, 6.4cqw, 52px); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.mo-facts span { font-size: clamp(13px, 2.2cqw, 15px); line-height: 1.4; opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .mo-draw path { stroke-dashoffset: 0; } .mo-draw span { opacity: 1; transform: none; } }
+
+/* the section library: every section of the store on one wall, tilted, drifting slowly down it and back (Robinhood's mosaic) */
+.cs-wide .cs-tile.mo-mosaic { aspect-ratio: 16 / 9; width: 100%; background: #1E1E1E; }
+.mo-wall { position: absolute; left: 50%; top: 0; width: 118%; margin-left: -59%; transform: rotate(-7deg); transform-origin: 50% 0; }
+.mo-wall img { display: block; width: 100%; height: auto; animation: mo-drift 46s ease-in-out infinite alternate; }
+@keyframes mo-drift { from { transform: translateY(-4%); } to { transform: translateY(calc(-100% + 62cqw)); } }
+.mo-mosaic:hover .mo-wall img { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .mo-wall img { animation: none; } }

@@ -1,0 +1,33 @@
+/* NUCAP on its case study, in the client's own look (yellow #F9A800, black #1A1817, grey #EBEBEB): the palette, a still
+   of the brand typeface from nucap.com (the font itself is licensed to NUCAP and isn't loaded here), the section library
+   lighting up one name at a time, and the redirect map (nucap-brand.js). */
+.t-nyellow { background: #F9A800; color: #1A1817; } .t-nblack { background: #1A1817; color: #EBEBEB; } .t-ngrey { background: #EBEBEB; color: #1A1817; }
+.nu .nu-lbl { position: absolute; left: clamp(16px, 2vw, 28px); top: clamp(14px, 1.8vw, 24px); font: 600 11px/1.3 var(--sans, system-ui), sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+
+/* palette */
+.nu-pal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2cqw, 18px); width: min(100%, 460px); margin: 0; padding: 0; list-style: none; }
+.nu-pal li { aspect-ratio: 1.25; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(12px, 2.4cqw, 20px); border-radius: 14px; font-size: clamp(14px, 2.4cqw, 19px); letter-spacing: -.01em; box-shadow: inset 0 0 0 1px rgba(26, 24, 23, .08); }
+.nu-pal small { font-size: .7em; opacity: .65; margin-top: 2px; }
+.nu-pal li:nth-child(2) { box-shadow: inset 0 0 0 1px rgba(235, 235, 235, .28); }   /* black on the black tile: a light edge keeps it a card */
+
+/* the brand typeface, shown as a still from the live site */
+.nu-type { width: min(100%, 620px); display: grid; gap: clamp(14px, 2.4cqw, 22px); }
+.nu-type img { width: 100%; height: auto; display: block; border-radius: 10px; }
+.nu-type p { margin: 0; font-size: clamp(13px, 1.9cqw, 16px); line-height: 1.45; opacity: .75; }
+
+/* the section library: every custom section's name, lit one after another */
+.nu-secs { display: flex; flex-wrap: wrap; gap: clamp(6px, 1cqw, 10px); width: min(100%, 980px); margin: 0; padding: 0; list-style: none; }
+.nu-secs li { padding: .45em .85em; border-radius: 999px; font-size: clamp(12px, 1.6cqw, 16px); letter-spacing: -.005em; background: rgba(235, 235, 235, .08); box-shadow: inset 0 0 0 1px rgba(235, 235, 235, .16); transition: background .35s, color .35s, box-shadow .35s; }
+.nu-secs li.on { background: #F9A800; color: #1A1817; box-shadow: none; }
+
+/* the redirect map: old address -> new address */
+.nu-redir { width: min(100%, 680px); margin: 0; padding: 0; list-style: none; font: 400 clamp(12px, 1.7cqw, 15px)/1.3 ui-monospace, "JetBrains Mono", monospace; }
+.nu-redir li { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; padding: clamp(8px, 1.2cqw, 12px) 0; border-top: 1px solid rgba(26, 24, 23, .14); opacity: .25; transform: translateX(-8px); transition: opacity .5s var(--d, 0s), transform .6s cubic-bezier(.2, .7, .2, 1) var(--d, 0s); }
+.nu-redir li:last-child { border-bottom: 1px solid rgba(26, 24, 23, .14); }
+.nu-redir li i { font-style: normal; opacity: .5; }
+.nu-redir li b { font-weight: 500; }
+.nu-redir.on li { opacity: 1; transform: none; }
+.nu-redir .more { display: block; margin-top: 14px; font-family: var(--sans, system-ui), sans-serif; font-size: 13px; opacity: .6; }
+@media (max-width: 560px) { .nu-redir li { grid-template-columns: 1fr; gap: 2px; } .nu-redir li i { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nu-redir li { opacity: 1; transform: none; transition: none; } .nu-secs li { transition: none; } }
+.nu-ph .iphone-screen { background: #F9A800; }   /* the status bar sits on the site's yellow header, as on a real phone */

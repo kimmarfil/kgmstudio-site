@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-CA">
+<html lang="en-CA" class="v2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,21 +9,18 @@
 <link rel="canonical" href="https://kgmstudio.ca/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KGM Studio">
-<meta property="og:locale" content="en_CA">
 <meta property="og:url" content="https://kgmstudio.ca/">
 <meta property="og:title" content="KGM Studio · Web design, online stores and apps in Toronto">
 <meta property="og:description" content="KGM Studio is a Toronto studio that designs and builds websites, online stores, mobile apps and brands for growing businesses.">
 <meta property="og:image" content="https://kgmstudio.ca/assets/brand/og-share.jpg?v=2">
-<meta property="og:image:alt" content="KGM Studio · Web design, online stores and apps in Toronto">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="KGM Studio · Web design, online stores and apps in Toronto">
-<meta name="twitter:description" content="KGM Studio is a Toronto studio that designs and builds websites, online stores, mobile apps and brands for growing businesses.">
-<meta name="twitter:image" content="https://kgmstudio.ca/assets/brand/og-share.jpg?v=2">
 <meta name="theme-color" content="#0B0D14">
 <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
 <link rel="icon" href="assets/brand/mark-ember.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/icon-192.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://kgmstudio.ca/#studio","name":"KGM Studio","alternateName":"kgmstudio","url":"https://kgmstudio.ca/","logo":"https://kgmstudio.ca/assets/brand/icon-512.png","image":"https://kgmstudio.ca/assets/brand/og-share.jpg?v=2","email":"hello@kgmstudio.ca","sameAs":["https://www.instagram.com/kgmstudioca/","https://www.facebook.com/kgmstudioca","https://www.linkedin.com/company/kgmstudioca/"],"description":"A Toronto studio that designs and builds websites, online stores, mobile apps and brands.","address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA"},"areaServed":["Canada","United States"],"knowsAbout":["Web design","Web development","Shopify","Ecommerce","Mobile app development","Brand identity","SEO","Website migration"]},{"@type":"WebSite","@id":"https://kgmstudio.ca/#website","url":"https://kgmstudio.ca/","name":"KGM Studio","inLanguage":"en-CA","publisher":{"@id":"https://kgmstudio.ca/#studio"}},{"@type":"WebPage","@id":"https://kgmstudio.ca/","url":"https://kgmstudio.ca/","name":"KGM Studio · Web design, online stores and apps in Toronto","description":"KGM Studio is a Toronto studio that designs and builds websites, online stores, mobile apps and brands for growing businesses.","inLanguage":"en-CA","isPartOf":{"@id":"https://kgmstudio.ca/#website"},"about":{"@id":"https://kgmstudio.ca/#studio"},"primaryImageOfPage":"https://kgmstudio.ca/assets/brand/og-share.jpg?v=2"}]}</script>
+<!-- the arriving half of the page transition: hold the frame from the first paint, before any CSS loads -->
+<script>try{var k=sessionStorage.getItem('kgm-pt');if(k){var d=document.documentElement;d.classList.add('pt-'+(k==='case'||k==='menu'||k==='grown'||k==='slide'?k:'strip'));sessionStorage.removeItem('kgm-pt');var im=sessionStorage.getItem('kgm-pt-img');if((k==='case'||k==='grown'||k==='slide')&&im)d.style.setProperty('--pt-img','url("'+im+'")')}if(sessionStorage.getItem('kgm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <!-- Lexend and JetBrains Mono are served from kgmstudio.ca (SIL Open Font License, assets/fonts/LICENSE-*.txt), so browsers never contact Google. -->
 <link rel="preload" href="assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -33,9 +30,11 @@
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 </style>
 <link rel="stylesheet" href="assets/site.css?v=20">
+<link rel="stylesheet" href="assets/v2.css?v=35">
+<link rel="stylesheet" href="assets/case.css?v=16">
 </head>
-<body>
-<div class="sky" aria-hidden="true"></div>
+<body class="k-home">
+<div class="vpt" aria-hidden="true"></div><!-- first in the page: the browser paints it with the first frame, so an arriving page never shows unmasked -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <mask id="cut"><rect width="100" height="100" fill="#fff"/><rect x="32" y="32" width="36" height="36" fill="#000"/></mask>
@@ -43,179 +42,85 @@
     <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="bar">
-    <a class="logo" href="index.html" aria-label="kgmstudio home"><svg viewBox="0 0 84 84" aria-hidden="true"><use href="#mark"/></svg><span class="word"><b>kgm</b><span>studio</span></span></a>
-    <nav class="links" aria-label="Main">
-      <a href="work/index.html">Work</a>
-      <a href="services.html">Capabilities</a>
-      <a href="studio.html">Studio</a>
-    </nav>
-    <a class="btn ember small cta" href="contact.html">Get in touch<span class="arr"><svg><use href="#arrow"/></svg></span></a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span class="bars" aria-hidden="true"><i></i><i></i></span></button>
-  </div>
-  <div class="mobile-menu" id="mobileMenu" hidden>
-    <nav class="mm-links" aria-label="Mobile"><a class="mm-link" href="index.html" style="--i:0"><span class="n">01</span><span class="t">Home</span></a><a class="mm-link" href="work/index.html" style="--i:1"><span class="n">02</span><span class="t">Work</span></a><a class="mm-link" href="services.html" style="--i:2"><span class="n">03</span><span class="t">Capabilities</span></a><a class="mm-link" href="studio.html" style="--i:3"><span class="n">04</span><span class="t">Studio</span></a><a class="mm-link" href="contact.html" style="--i:4"><span class="n">05</span><span class="t">Contact</span></a></nav>
-    <div class="mm-foot" style="--i:5">
-      <a class="btn ember" href="contact.html">Get in touch<span class="arr"><svg><use href="#arrow"/></svg></span></a>
-      <a class="mm-mail" href="mailto:hello@kgmstudio.ca">hello@kgmstudio.ca</a>
-    </div>
-  </div>
+<!-- Header: Menu left, wordmark centred, Toronto time and Get in touch right. Once you scroll it gathers
+     into one floating pill in the middle (as on metalab.com). -->
+<header class="vnav" id="vnav">
+  <button class="vpill" id="vMenuBtn" type="button" aria-expanded="false" aria-controls="vMenu"><span class="lbl-open">Menu</span><span class="lbl-close">Close</span></button>
+  <a class="vword" href="index.html" aria-label="kgmstudio home"><svg viewBox="0 0 84 84" aria-hidden="true"><use href="#mark"/></svg><span><b>kgm</b>studio</span></a>
+  <div class="vright"><span class="vclock" id="vClock">Toronto</span><a class="vpill cta" href="contact.html" aria-label="Get in touch"><span class="cta-t">Get in touch</span><svg class="cta-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg></a></div>
 </header>
 
-<main class="wrap-page">
-<section class="hero">
-  <div class="stars" aria-hidden="true"></div>
-  <div class="inner">
-    <h1 class="rise-in d1"><span class="grad">Launch something</span> <span class="grad-em">brilliant.</span></h1>
-    <p class="lead rise-in d2">Websites, stores and apps for brands ready to grow. Designed and built in Toronto.</p>
-    <div class="ctas rise-in d3">
-      <a class="btn ember" href="work/index.html">View our work<span class="arr"><svg><use href="#arrow"/></svg></span></a>
-      <a class="btn" href="services.html">What we do<span class="arr"><svg><use href="#arrow"/></svg></span></a>
+<!-- Menu: the page turns cream, the moving mark gathers into a tall card in the middle,
+     the links rise on the left and the latest news slides in on the right -->
+<div class="vmenu" id="vMenu" aria-hidden="true" inert>
+  <div class="vm-media" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/v2/hero/mark-loop-poster.jpg"><source data-src="assets/v2/hero/mark-loop.webm" type="video/webm"><source data-src="assets/v2/hero/mark-loop.mp4" type="video/mp4"></video></div>
+  <div class="vm-left">
+    <nav class="vm-links" aria-label="Main">
+      <a href="services.html"><span>Capabilities</span></a>
+      <a href="studio.html"><span>Studio</span></a>
+      <a href="contact.html"><span>Get in touch</span></a>
+    </nav>
+    <p class="vm-label">Case studies</p>
+    <div class="vm-pills">
+      <a href="work/ascea.html">Ascea</a><a href="work/cootastrophe.html">Cootastrophe</a><a href="work/ezblocks.html">EZblocks</a><a href="work/nucap.html">NUCAP</a><a href="work/nrs-brakes.html">NRS Brakes</a><a href="work/modulus.html">Modulus</a><a href="work/spidertech.html">SpiderTech</a><a href="work/tummy-tape.html">Tummytape</a><a href="work/kg-marfil-photography.html">KG Marfil</a><a href="work/index.html">All work</a>
     </div>
   </div>
-  <div class="horizon" aria-hidden="true"><i class="halo"></i></div>
-  <div class="brands rise-in d4">
-    <p>Brands we've designed and built for</p>
-    <div class="marquee logos" role="list" aria-label="Clients">
-      <div class="row"><img src="assets/logos/modulus.svg?v=3" alt="Modulus" style="--h:22px"><img src="assets/logos/nucap.svg?v=3" alt="NUCAP" style="--h:24px"><img src="assets/logos/ezblocks.png?v=4" alt="EZblocks" style="--h:36px"><img src="assets/logos/spidertech.png?v=3" alt="SpiderTech" style="--h:24px"><img src="assets/logos/nrs.svg?v=3" alt="NRS Brakes" style="--h:30px"><img src="assets/logos/tummy-tape.png?v=3" alt="Tummy Tape" style="--h:32px"><img src="assets/logos/kg-marfil.svg?v=3" alt="KG Marfil Photography" style="--h:52px"><span aria-hidden="true" style="display:contents"><img src="assets/logos/modulus.svg?v=3" alt="" style="--h:22px"><img src="assets/logos/nucap.svg?v=3" alt="" style="--h:24px"><img src="assets/logos/ezblocks.png?v=4" alt="" style="--h:36px"><img src="assets/logos/spidertech.png?v=3" alt="" style="--h:24px"><img src="assets/logos/nrs.svg?v=3" alt="" style="--h:30px"><img src="assets/logos/tummy-tape.png?v=3" alt="" style="--h:32px"><img src="assets/logos/kg-marfil.svg?v=3" alt="" style="--h:52px"></span></div>
-    </div>
+  <div class="vm-cards">
+    <a class="vm-card" href="work/ascea.html"><span class="vm-k">Our app</span><span class="vm-row"><span class="vm-t">Ascea is on the App Store, iPad and the web.</span><img src="assets/v2/thumbs/ascea-panel.jpg" alt="" loading="lazy"></span></a>
+    <a class="vm-card" href="work/cootastrophe.html"><span class="vm-k">Our app</span><span class="vm-row"><span class="vm-t">Cootastrophe: a gloomy pigeon who holds your worries.</span><img src="assets/v2/thumbs/coot-panel.jpg" alt="" loading="lazy"></span></a>
+    <a class="vm-card" href="work/ezblocks.html"><span class="vm-k">New case study</span><span class="vm-row"><span class="vm-t">EZblocks: a hand-built WordPress theme.</span><img src="assets/v2/thumbs/ez-panel.jpg" alt="" loading="lazy"></span></a>
+    <a class="vm-card" href="mailto:hello@kgmstudio.ca"><span class="vm-k">Say hello</span><span class="vm-row"><span class="vm-t">hello@kgmstudio.ca</span></span></a>
   </div>
-</section>
-
-<div class="stats" aria-label="2026 in numbers">
-  <div><b data-count="2000" data-suffix="+">2,000+</b><span>commits shipped in 2026</span></div>
-  <div><b data-count="160" data-suffix="+">160+</b><span>custom sections built</span></div>
-  <div><b data-count="9">9</b><span>brands in the portfolio</span></div>
-  <div><b data-count="2">2</b><span>apps of our own on the App Store</span></div>
 </div>
 
-<section class="panel glow">
-  <div class="head">
-    <span class="eyebrow">Capabilities</span>
-    <h2 class="h2"><span class="grad">What we</span> <span class="em">design and build</span></h2>
-    <p class="lead">One team for the whole job, from the first sketch to launch day and the improvements after it.</p>
-  </div>
-  <div class="bento">
-    <a class="tile wide" href="services.html#websites"><span class="go"><svg><use href="#arrow"/></svg></span><h3>Websites</h3><p>Fast marketing and brand sites that are easy to update and built to bring in leads.</p><div class="tags"><span>Design</span><span>Development</span><span>CMS</span></div></a>
-    <a class="tile t-ember" href="services.html#stores"><span class="go"><svg><use href="#arrow"/></svg></span><h3>Online stores</h3><p>Custom storefronts on Shopify and other platforms, from DTC brands to B2B catalogues.</p></a>
-    <a class="tile" href="services.html#apps"><span class="go"><svg><use href="#arrow"/></svg></span><h3>Mobile apps</h3><p>iPhone and Android apps from one codebase, with accounts, sync and AI features.</p></a>
-    <a class="tile" href="services.html#brand"><span class="go"><svg><use href="#arrow"/></svg></span><h3>Brand identity</h3><p>Logos, colour, type and guidelines that hold up from app icon to billboard.</p></a>
-    <a class="tile" href="services.html#b2b"><span class="go"><svg><use href="#arrow"/></svg></span><h3>B2B and lead generation</h3><p>Quote-based catalogues, inquiry flows and routing to sales teams.</p></a>
-    <a class="tile wide" href="services.html#migrations"><span class="go"><svg><use href="#arrow"/></svg></span><h3>Migrations and SEO</h3><p>Moves off WordPress, Wix or old themes without losing search rankings: audits, redirect maps and content import.</p><div class="tags"><span>Redirects</span><span>Audits</span><span>Content</span></div></a>
-  </div>
-</section>
+<main class="wrap-page" id="main">
+<link rel="stylesheet" href="assets/home.css?v=13">
+<div class="home-stage">
+<canvas id="field"></canvas>
+<!-- hero: the Overlap mark as inflated black vinyl, a 15 s seamless loop made in Artlist (Kling 3.0) from our own 3D render, hero/mark3d.html -->
+<div id="hero"><video autoplay muted loop playsinline preload="auto" poster="assets/v2/hero/mark-loop-poster.jpg"><source src="assets/v2/hero/mark-loop.webm" type="video/webm"><source src="assets/v2/hero/mark-loop.mp4" type="video/mp4"></video></div>
+<div id="cases"></div>
+<div class="vignette"></div>
+<div class="grain"></div>
 
-<section class="panel cream">
-  <div class="head">
-    <span class="eyebrow">Selected work</span>
-    <h2 class="h2"><span class="grad">Projects that</span> <span class="em">do real work</span></h2>
-    <p class="lead">Live sites for manufacturers, health brands and creative businesses, each with a full write-up of what we built and why.</p>
-  </div>
-  <div class="works">
-    <a class="work" href="work/modulus.html">
-      <div class="shot"><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>modulustape.com</span></div><img src="assets/work/modulus-desktop.jpg" width="1440" height="900" alt="Modulus website" loading="lazy"></div></div>
-      <div class="meta"><div class="stack" style="gap:6px"><h3>Modulus</h3><p>An inquiry-first B2B catalogue for precision kinesiology tape.</p></div><span class="badge live">Live</span></div>
-      <div class="chips"><span>B2B</span><span>UX/UI</span><span>Automation</span></div>
-    </a>
-    <a class="work" href="work/nucap.html">
-      <div class="shot"><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>nucap.com</span></div><img src="assets/work/nucap-desktop.jpg" width="1440" height="900" alt="NUCAP website" loading="lazy"></div></div>
-      <div class="meta"><div class="stack" style="gap:6px"><h3>NUCAP</h3><p>From WordPress to a modern brand platform for a global brake-technology company.</p></div><span class="badge live">Live</span></div>
-      <div class="chips"><span>Website</span><span>Migration</span><span>SEO</span></div>
-    </a>
-    <a class="work" href="work/kg-marfil-photography.html">
-      <div class="shot"><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>kimmarfil.ca</span></div><img src="assets/work/kg-marfil-desktop.jpg" width="1440" height="900" alt="KG Marfil Photography website" loading="lazy"></div></div>
-      <div class="meta"><div class="stack" style="gap:6px"><h3>KG Marfil Photography</h3><p>A wedding photography site with private client galleries and couple-built wedding websites.</p></div><span class="badge live">Live</span></div>
-      <div class="chips"><span>Website</span><span>Client portal</span><span>Brand</span></div>
-    </a>
-    <a class="work" href="work/spidertech.html">
-      <div class="shot"><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>spidertech.com</span></div><img src="assets/work/spidertech-desktop.jpg" width="1440" height="900" alt="SpiderTech website" loading="lazy"></div></div>
-      <div class="meta"><div class="stack" style="gap:6px"><h3>SpiderTech</h3><p>A major theme upgrade, pack and bundle selling, and a cleaner cart.</p></div><span class="badge live">Live</span></div>
-      <div class="chips"><span>Ecommerce</span><span>Theme upgrade</span><span>Features</span></div>
-    </a>
-  </div>
-  <div style="display:flex;justify-content:center;margin-top:56px"><a class="btn" href="work/index.html">All case studies<span class="arr"><svg><use href="#arrow"/></svg></span></a></div>
-</section>
 
-<section class="panel glow">
-  <div class="head">
-    <span class="eyebrow">Process</span>
-    <h2 class="h2"><span class="grad">How a project</span> <span class="em">comes together</span></h2>
-    <p class="lead">Every build lives in its own repository and every change is written down, so nothing about a site is a mystery later.</p>
-  </div>
-  <div class="steps">
-    <div class="step"><span class="n">01</span><h3>Discover</h3><p>We learn the business, audit what exists and agree on what we're building and why.</p></div>
-    <div class="step"><span class="n">02</span><h3>Design</h3><p>Page and screen designs in the brand, reviewed together before code.</p></div>
-    <div class="step"><span class="n">03</span><h3>Build</h3><p>Development on a private preview with weekly check-ins and a running change log.</p></div>
-    <div class="step"><span class="n">04</span><h3>Launch and care</h3><p>We launch, monitor, train the team and stay on for improvements.</p></div>
-  </div>
-</section>
+<div class="h-main">
+  <div class="list" id="list"><span class="mono label">Selected work</span></div>
+  <div class="home"><h1 class="title" id="title"></h1>
+  <p class="blurb" id="blurb"></p></div>
+  <div class="home"><div class="mono hint" id="hint"></div>
+  <div class="mono ticker" id="ticker"><div class="track"></div></div></div>
+</div>
 
-<section class="panel cream">
-  <div class="split" style="align-items:center">
-    <div class="stack">
-      <span class="eyebrow">Our products</span>
-      <h2 class="h2"><span class="grad">We build</span> <span class="em">our own apps</span> <span class="grad">too.</span></h2>
-      <p class="lead">Ascea helps Canadian high-school students log what they do, plan their school week, match real scholarships and turn their own stories into essays, with a family dashboard for parents. Live on the web and on the App Store for iPhone and iPad.</p>
-      <p class="lead">Cootastrophe is a funny worry app: Gerald, a gloomy pigeon, holds your worries until the day you'll know, then keeps score of how often he was wrong. On the App Store for iPhone and iPad.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="work/ascea.html">Meet Ascea<span class="arr"><svg><use href="#arrow"/></svg></span></a><a class="btn" href="work/cootastrophe.html">Meet Cootastrophe<span class="arr"><svg><use href="#arrow"/></svg></span></a></div>
-    </div>
-    <div style="display:flex;justify-content:center;align-items:center;gap:clamp(20px,4vw,40px);flex-wrap:wrap"><svg viewBox="0 0 400 400" width="220" height="220" style="border-radius:50px;box-shadow:0 30px 90px rgba(47,214,163,0.18),0 30px 80px rgba(0,0,0,0.5);animation:float 6s ease-in-out infinite" role="img" aria-label="Ascea app icon">
-      <defs><radialGradient id="aBg" cx="0.75" cy="0.15" r="0.95"><stop offset="0" stop-color="#14403F"/><stop offset="1" stop-color="#070F1A"/></radialGradient>
-      <linearGradient id="aRise" gradientUnits="userSpaceOnUse" x1="124" y1="340" x2="177.2" y2="112"><stop offset="0" stop-color="#2FD6A3"/><stop offset="1" stop-color="#8CF5D6"/></linearGradient>
-      <linearGradient id="aFold" gradientUnits="userSpaceOnUse" x1="200" y1="112" x2="200" y2="340"><stop offset="0" stop-color="#06433F"/><stop offset="0.45" stop-color="#16A394"/><stop offset="1" stop-color="#5ED8F0"/></linearGradient></defs>
-      <rect width="400" height="400" fill="url(#aBg)"/><g transform="translate(200 201) scale(1.05) translate(-200 -199)"><polygon points="231,322 309,322 235.1,100.3 164.9,123.7" fill="url(#aFold)"/><polygon points="91,322 169,322 235.1,123.7 164.9,100.3" fill="url(#aRise)"/><circle cx="200" cy="112" r="37" fill="url(#aRise)"/></g></svg>
-      <img src="assets/cootastrophe/icon.png" width="220" height="220" alt="Cootastrophe app icon" style="border-radius:50px;box-shadow:0 30px 90px rgba(255,154,92,0.18),0 30px 80px rgba(0,0,0,0.5);animation:float 6s ease-in-out infinite;animation-delay:-3s"></div>
-  </div>
-</section>
 
-<section class="panel ember">
-  <div class="stack center" style="gap:24px">
-    <span class="eyebrow">Say hello</span>
-    <h2 class="display" style="font-size:clamp(44px,7vw,96px)"><span class="grad">Like what</span> <span class="grad-em">you see?</span></h2>
-    <p class="lead">For collaborations, questions or a project you'd like to talk about, we're at hello@kgmstudio.ca.</p>
-    <div><a class="btn ember" href="contact.html">Get in touch<span class="arr"><svg><use href="#arrow"/></svg></span></a></div>
-  </div>
-</section>
+<div id="intro"><div class="cover" id="cover"></div>
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <defs><mask id="im"><rect x="-50" y="-50" width="200" height="200" fill="#fff"/><rect id="win" x="32" y="32" width="36" height="36" fill="#000"/></mask></defs>
+    <g mask="url(#im)" fill="#FF5A1F"><rect id="tA" x="8" y="8" width="60" height="60" rx="12"/><rect id="tB" x="32" y="32" width="60" height="60" rx="12"/></g>
+  </svg>
+</div>
+
+
+</div>
+<script src="assets/home.js?v=24" defer></script>
 
 </main>
 
-<footer class="site">
-  <div class="big" aria-hidden="true"><b>kgm</b><span>studio</span></div>
-  <div class="foot-top">
-    <div class="foot-brand">
-      <p>A digital studio for websites, online stores, apps and brands. Based in Toronto, working with clients across Canada and the US.</p>
-      <a class="btn ember small" href="contact.html">Get in touch<span class="arr"><svg><use href="#arrow"/></svg></span></a>
-    </div>
-    <nav class="foot-cols" aria-label="Footer">
-      <div>
-        <p class="foot-h">Studio</p>
-        <a href="work/index.html">Work</a>
-        <a href="services.html">Capabilities</a>
-        <a href="studio.html">Studio</a>
-        <a href="contact.html">Contact</a>
-      </div>
-      <div>
-        <p class="foot-h">Say hello</p>
-        <a href="mailto:hello@kgmstudio.ca">hello@kgmstudio.ca</a>
-        <span>Toronto, Canada</span>
-      </div>
+<footer class="vfoot">
+  <div class="vf-top">
+    <p class="vf-say">Have something to launch?<br><a href="contact.html">Let's talk<span class="arr"><svg><use href="#arrow"/></svg></span></a></p>
+    <nav class="vf-cols" aria-label="Footer">
+      <div><p class="vf-h">Studio</p><a href="work/index.html">Work</a><a href="services.html">Capabilities</a><a href="studio.html">Studio</a><a href="contact.html">Contact</a></div>
+      <div><p class="vf-h">Follow</p><a href="https://www.instagram.com/kgmstudioca/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.facebook.com/kgmstudioca" rel="me noopener" target="_blank">Facebook</a><a href="https://www.linkedin.com/company/kgmstudioca/" rel="me noopener" target="_blank">LinkedIn</a></div>
+      <div><p class="vf-h">Say hello</p><a href="mailto:hello@kgmstudio.ca">hello@kgmstudio.ca</a><span>Toronto, Canada</span></div>
     </nav>
   </div>
-  <div class="foot-connect">
-    <p class="foot-h">Follow KGM Studio</p>
-    <div class="social">
-        <a href="https://www.instagram.com/kgmstudioca/" aria-label="KGM Studio on Instagram" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a>
-        <a href="https://www.facebook.com/kgmstudioca" aria-label="KGM Studio on Facebook" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg></a>
-        <a href="https://www.linkedin.com/company/kgmstudioca/" aria-label="KGM Studio on LinkedIn" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5.3 8.2h3v10.3h-3zM6.8 3.6a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.2 8.2h2.9v1.4c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v5.8h-3v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7v5.2h-2.9z"/></svg></a>
-    </div>
-  </div>
-  <div class="foot-legal">
-    <a href="privacy.html">Privacy</a>
-    <span>© 2026 KGM Studio · Toronto, Canada</span>
-  </div>
+  <div class="vf-legal"><a href="privacy.html">Privacy</a><span>© 2026 KGM Studio · Toronto, Canada</span></div>
 </footer>
-<script src="assets/site.js?v=14"></script>
+
+<!-- page transition: a cream frame closes in from every edge with rounded inner corners, then opens on the next page -->
+<script src="assets/v2.js?v=54"></script>
 </body>
 </html>

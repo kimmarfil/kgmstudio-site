@@ -1,0 +1,85 @@
+/* EZblocks on its case study, in the client's own look (concrete, ink, leaf green, pine): the block drawn in line art
+   and taken apart on scroll (ez-block.js), small outline loops of the block, the theme's real icon set drawing itself,
+   the palette, what the rebuild took off the site, and the fixes cards panning past (ez-brand.js). */
+.ez { --concrete: #ECEDEA; --ink: #1E2420; --green: #84B93E; --leaf: #5E8F22; --pine: #D9B07C; color: var(--ink); }
+.t-concrete { background: #ECEDEA; color: #1E2420; } .t-pine { background: #EADBC4; color: #1E2420; } .t-leaf { background: #DCE9C8; color: #1E2420; } .t-ink { background: #1E2420; color: #ECEDEA; }
+.ez .ez-lbl { position: absolute; left: clamp(16px, 2vw, 28px); top: clamp(14px, 1.8vw, 24px); font: 600 11px/1.3 var(--sans, system-ui), sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.ez .ez-foot { position: absolute; left: clamp(16px, 2vw, 28px); right: clamp(16px, 2vw, 28px); bottom: clamp(14px, 1.8vw, 24px); font-size: 12px; line-height: 1.4; opacity: .6; }
+
+/* 1. the block taken apart on scroll: a tall section with a pinned, rounded concrete stage */
+.ezx { position: relative; height: 560vh; margin: clamp(10px, 1.4vw, 20px) 0; }
+.ezx-pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding: clamp(10px, 1.2vw, 18px) 0; box-sizing: border-box; }
+.ezx-stage { position: relative; height: 100%; border-radius: var(--tile-r, 18px); overflow: hidden; background: #ECEDEA; color: #1E2420; }
+.ezx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ezx-l { position: absolute; left: 0; top: 0; display: grid; gap: 2px; pointer-events: none; white-space: nowrap; opacity: 0; will-change: transform; }
+.ezx-l b { font-weight: 600; font-size: 14px; line-height: 18px; }
+.ezx-l small { font-size: 12px; opacity: .6; }
+.ezx-steps { position: absolute; left: clamp(18px, 3vw, 48px); bottom: clamp(18px, 3vw, 44px); margin: 0; padding: 0; list-style: none; display: grid; }
+.ezx-step { grid-area: 1 / 1; max-width: 22ch; font-weight: 300; font-size: clamp(22px, 2.6vw, 40px); line-height: 1.08; letter-spacing: -.025em; opacity: 0; transform: translateY(14px); transition: opacity .45s, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.ezx-step.on { opacity: 1; transform: none; }
+.ezx-step span { display: block; margin-bottom: 10px; font: 600 11px/1 var(--sans, system-ui), sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: .5; }
+.ezx-bar { position: absolute; right: clamp(18px, 3vw, 48px); bottom: clamp(18px, 3vw, 44px); width: clamp(80px, 10vw, 160px); height: 2px; background: rgba(30, 36, 32, .12); }
+.ezx-bar i { display: block; height: 100%; width: 0; background: #5E8F22; }
+@media (max-width: 760px) {
+  .ezx { height: 480vh; }
+  .ezx-l small { display: none; }
+  .ezx-l b { font-size: 12px; }
+}
+
+/* 2. small outline loops of the block */
+.ez-loop { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* 3. what the rebuild took off: the old stack, struck through one line at a time */
+.ez-stack { width: min(100%, 560px); margin: 0; padding: 0; list-style: none; display: grid; gap: 0; }
+.ez-stack li { position: relative; display: flex; justify-content: space-between; gap: 18px; padding: clamp(10px, 1.3cqw, 16px) 0; border-top: 1px solid rgba(30, 36, 32, .16);
+  font-size: clamp(15px, 2.6cqw, 22px); letter-spacing: -.01em; }
+.ez-stack li:last-child { border-bottom: 1px solid rgba(30, 36, 32, .16); }
+.ez-stack li small { font-size: .62em; opacity: .55; align-self: center; text-align: right; }
+.ez-stack li::after { content: ""; position: absolute; left: 0; top: 50%; height: 1.5px; width: 100%; background: #1E2420; transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.6, 0, .2, 1) var(--d, 0s); }
+.ez-stack li > span { transition: opacity .4s var(--d, 0s); }
+.ez-stack.on li::after { transform: scaleX(1); }
+.ez-stack.on li > span { opacity: .45; }
+.ez-weight { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: end; gap: clamp(18px, 4cqw, 48px); margin-top: clamp(26px, 4cqw, 48px); }
+.ez-weight div { display: grid; gap: 6px; font-size: 12px; opacity: .7; }
+.ez-weight b { font-weight: 300; font-size: clamp(40px, 9cqw, 92px); line-height: .9; letter-spacing: -.05em; opacity: 1; }
+.ez-weight .now b { color: #5E8F22; }
+.ez-weight .was b { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .45; }
+
+/* 4. the theme's own icons drawing themselves */
+.ez-icons { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(8px, 1.6cqw, 18px); width: min(100%, 640px); margin: 0; padding: 0; list-style: none; }
+.ez-icons li { aspect-ratio: 1; display: grid; place-items: center; border-radius: 14px; background: rgba(255, 255, 255, .55); }
+.ez-icons svg { width: 46%; height: auto; overflow: visible; }
+.ez-icons svg * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s cubic-bezier(.6, 0, .2, 1) var(--d, 0s); }
+.ez-icons svg [fill="currentColor"] { opacity: 0; transition: opacity .5s calc(var(--d, 0s) + .7s); }
+.ez-icons.on svg * { stroke-dashoffset: 0; }
+.ez-icons.on svg [fill="currentColor"] { opacity: 1; }
+.ez-icons li.duo { background: #fff; color: #5E8F22; }
+@media (max-width: 560px) { .ez-icons { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* 5. palette and type */
+.ez-pal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2cqw, 18px); width: min(100%, 460px); margin: 0; padding: 0; list-style: none; }
+.ez-pal li { aspect-ratio: 1.6 / 1; border-radius: 12px; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(10px, 1.6cqw, 16px); font-weight: 600; font-size: clamp(13px, 2.6cqw, 16px); line-height: 1.25;
+  box-shadow: inset 0 0 0 1px rgba(30, 36, 32, .12); transform: translateY(24px); opacity: 0; transition: transform .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s), opacity .4s var(--d, 0s); }
+.ez-pal li small { font-weight: 400; opacity: .7; }
+.ez-pal.on li { transform: none; opacity: 1; }
+.ez-type { display: grid; gap: clamp(6px, 1cqw, 12px); width: min(100%, 560px); }
+.ez-type .big { font-weight: 600; font-size: clamp(54px, 15cqw, 150px); line-height: .9; letter-spacing: -.045em; }
+.ez-type .line { font-size: clamp(16px, 2.8cqw, 24px); line-height: 1.25; opacity: .8; max-width: 26ch; }
+.ez-type .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ez-type .row span { padding: 7px 14px; border-radius: 99px; background: #1E2420; color: #ECEDEA; font-size: 13px; }
+.ez-type .row span.g { background: #84B93E; color: #1E2420; }
+
+/* 6. found and fixed: cards panning past as the page scrolls */
+.ez-fixes { position: relative; overflow: hidden; border-radius: var(--tile-r, 18px); background: #1E2420; color: #ECEDEA; padding: clamp(60px, 8vw, 130px) 0; }
+.ez-fixes .ez-lbl { color: #ECEDEA; }
+.ez-fixes .track { display: flex; gap: clamp(12px, 1.4vw, 22px); width: max-content; padding: 0 clamp(16px, 3vw, 60px); will-change: transform; }
+.ez-fix { width: clamp(250px, 27vw, 400px); min-height: clamp(220px, 20vw, 300px); border-radius: 16px; background: #ECEDEA; color: #1E2420; padding: clamp(18px, 2vw, 28px); display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; }
+.ez-fix svg { width: 30px; height: 30px; color: #5E8F22; }
+.ez-fix h3, .ez-fix p { color: #1E2420; }
+.ez-fix h3 { margin: auto 0 0; font-weight: 500; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.15; letter-spacing: -.02em; }
+.ez-fix p { margin: 0; font-size: 14px; line-height: 1.45; opacity: .7; }
+.ez-fix .was { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; opacity: .5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ez-stack li::after, .ez-icons svg *, .ez-pal li, .ezx-step { transition: none; }
+}

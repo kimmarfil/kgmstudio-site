@@ -1,0 +1,96 @@
+/* Studio (studio.html), after Metalab's About page: words with picture chips between them, a pinned section
+   whose tall picture changes as the steps scroll past, a paragraph with hairline number rows, habits as an
+   accordion, ways to work, tools. */
+.k-studio main > .st { padding: 0 var(--pad); color: var(--cream); }
+.st .lbl { font: 400 12px/1.4 var(--sans); color: var(--cream); }
+.st .dim { color: var(--ash); }
+.st h2 { margin: 0 0 clamp(28px, 3vw, 48px); font-weight: 300; font-size: clamp(26px, 3vw, 52px); letter-spacing: -.03em; line-height: 1.1; color: var(--cream); }
+
+/* 1. hero */
+.st-hero { padding: clamp(150px, 16vw, 240px) 0 clamp(80px, 9vw, 150px); text-align: center; }
+.st-hero h1 { margin: 0 auto; font-weight: 200; font-size: clamp(46px, 8.6vw, 160px); line-height: 1.04; letter-spacing: -.055em; color: var(--cream); }
+/* picture cards between the words, as on Metalab's About page: each is a small slideshow, the next picture
+   sliding up into the card while the last one drifts out; the three cards change one after another */
+.st-hero .chip { position: relative; display: inline-block; width: .82em; height: .98em; margin: 0 .06em; border-radius: .05em; overflow: hidden; vertical-align: -.16em;
+  background: var(--carbon); transform: scale(.4); opacity: 0; transition: transform 1s var(--out), opacity .6s; }
+.st-hero.in .chip { transform: none; opacity: 1; }
+.st-hero.in .chip:nth-of-type(2) { transition-delay: .12s; } .st-hero.in .chip:nth-of-type(3) { transition-delay: .24s; }
+.st-hero .chip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transform: translateY(101%); }
+.st-hero .chip img.on { transform: none; }
+.st-hero .chip img.in { animation: chipIn .9s cubic-bezier(.6, 0, .3, 1) both; }
+.st-hero .chip img.out { animation: chipOut .9s cubic-bezier(.6, 0, .3, 1) both; }
+@keyframes chipIn { from { transform: translateY(101%) scale(1.15); } to { transform: none; } }
+@keyframes chipOut { from { transform: none; } to { transform: translateY(-35%) scale(.96); filter: brightness(.5); } }
+@media (max-width: 700px) { .st-hero h1 { font-size: 10.4vw; } }
+@media (prefers-reduced-motion: reduce) { .st-hero .chip img.in, .st-hero .chip img.out { animation: none; } }
+.st-link { display: inline-flex; gap: 8px; margin-top: clamp(28px, 3vw, 44px); color: var(--cream); text-decoration: none; font-size: 14px; border-bottom: 1px solid rgba(247, 244, 240, .4); padding-bottom: 3px; }
+.st-link:hover { color: var(--ember); border-color: var(--ember); }
+.st .arr svg { width: 10px; height: 10px; }
+
+/* 2. pinned: the picture stays put while the steps scroll past it */
+.st-pin { position: relative; }
+.st-pin-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 32px); align-items: start; }
+.st-pin .side { position: sticky; top: 50vh; display: flex; align-items: center; gap: 12px; }
+.st-pin .side::after { content: ""; flex: 1; height: 1px; background: rgba(247, 244, 240, .3); }
+.st-pin .pics { position: sticky; top: 110px; margin: 0; width: 100%; height: min(calc(100vh - 170px), 52vw); border-radius: 6px; overflow: hidden; background: var(--carbon); }
+.st-pin .pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s, transform 1.4s var(--out); }
+.st-pin .pics img.on { opacity: 1; transform: none; }
+.st-pin .st-steps { list-style: none; margin: 0; padding: 40vh 0 40vh; display: grid; gap: 34vh; counter-reset: s; }
+.st-pin .st-steps li { display: grid; gap: 10px; opacity: .3; transition: opacity .5s; counter-increment: s; }
+.st-pin .st-steps li.on { opacity: 1; }
+.st-pin .st-steps b { font-weight: 300; font-size: clamp(30px, 3.4vw, 60px); letter-spacing: -.04em; line-height: 1; }
+.st-pin .st-steps b::before { content: "0" counter(s); display: block; font: 400 12px/1 var(--sans); color: var(--ember); margin-bottom: 10px; letter-spacing: 0; }
+.st-pin .st-steps span { font-size: 15px; line-height: 1.5; color: var(--ash); max-width: 30ch; }
+
+/* 3. about, with hairline rows: label left, number right */
+.st-about { padding: clamp(100px, 11vw, 190px) 0 clamp(60px, 7vw, 120px); display: grid; gap: clamp(50px, 6vw, 96px); }
+.st-about > p { margin: 0 0 0 auto; width: min(100%, 72%); max-width: 32ch; font-weight: 300; font-size: clamp(26px, 3vw, 52px); line-height: 1.18; letter-spacing: -.03em; }
+.st-rows { margin: 0; border-top: 1px solid rgba(247, 244, 240, .16); }
+.st-rows div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 18px 0; border-bottom: 1px solid rgba(247, 244, 240, .16); }
+.st-rows dt { font-size: 14px; color: var(--ash); }
+.st-rows dd { margin: 0; font-weight: 200; font-size: clamp(40px, 5vw, 88px); line-height: 1; letter-spacing: -.05em; color: var(--cream); }
+
+/* 4. habits: an accordion of hairline rows with a plus */
+.st-habits { padding: clamp(60px, 7vw, 120px) 0; }
+.st-habits .acc { border-top: 1px solid rgba(247, 244, 240, .16); }
+.st-habits details { border-bottom: 1px solid rgba(247, 244, 240, .16); }
+.st-habits summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: clamp(18px, 2vw, 28px) 0;
+  font-weight: 300; font-size: clamp(20px, 2vw, 32px); letter-spacing: -.02em; color: var(--cream); }
+.st-habits summary::-webkit-details-marker { display: none; }
+.st-habits summary::after { content: ""; flex: none; width: 16px; height: 16px; background: linear-gradient(var(--cream), var(--cream)) center / 100% 1.5px no-repeat, linear-gradient(var(--cream), var(--cream)) center / 1.5px 100% no-repeat; transition: transform .4s var(--out); }
+.st-habits details[open] summary::after { transform: rotate(45deg); }
+.st-habits summary:hover { color: var(--ember); }
+.st-habits summary:focus-visible { outline: 2px solid var(--ember); outline-offset: 4px; }
+.st-habits details p { margin: 0 0 clamp(20px, 2vw, 30px); max-width: 52ch; font-size: 15px; line-height: 1.6; color: var(--ash); }
+
+/* 5. ways to work */
+.st-ways { padding: clamp(80px, 9vw, 160px) 0 clamp(40px, 5vw, 80px); }
+.st-ways .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(247, 244, 240, .16); }
+.st-ways article { display: grid; align-content: start; gap: 12px; padding: 22px clamp(12px, 1.4vw, 22px) 0; border-right: 1px solid rgba(247, 244, 240, .16); }
+.st-ways article:first-child { padding-left: 0; } .st-ways article:last-child { border-right: 0; }
+.st-ways b { font: 400 12px/1 var(--sans); color: var(--ember); }
+.st-ways h3 { margin: clamp(30px, 5vw, 90px) 0 0; font-weight: 300; font-size: clamp(22px, 2vw, 32px); letter-spacing: -.02em; color: var(--cream); }
+.st-ways p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ash); max-width: 34ch; }
+.st-ways .like { font-size: 13px; color: var(--ash); }
+.st-ways a { color: var(--cream); }
+.st-ways a:hover { color: var(--ember); }
+
+/* 6. tools */
+.st-tools { padding: clamp(80px, 9vw, 160px) 0 clamp(90px, 10vw, 170px); }
+.st-tools .cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+.st-tools h3 { margin: 0 0 10px; font: 400 13px/1.4 var(--sans); color: var(--cream); }
+.st-tools p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ash); }
+
+@media (max-width: 860px) {
+  .st-pin-inner { grid-template-columns: 1fr; }
+  .st-pin .side { position: static; }
+  .st-pin .pics { top: 70px; height: min(46vh, 75vw); z-index: 1; }
+  .st-pin .st-steps { padding: 6vh 0 30vh; gap: 22vh; }
+  .st-about > p { width: 100%; }
+  .st-ways .row { grid-template-columns: 1fr; }
+  .st-ways article { border-right: 0; border-bottom: 1px solid rgba(247, 244, 240, .16); padding: 22px 0; }
+  .st-ways h3 { margin-top: 6px; }
+  .st-tools .cols { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .st-hero .chip { transform: none; opacity: 1; transition: none; } .st-pin .pics img { transition: none; transform: none; } }
+.st-habits details.closing summary::after { transform: none; }

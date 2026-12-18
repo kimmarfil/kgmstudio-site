@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-CA">
+<html lang="en-CA" class="v2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,21 +9,18 @@
 <link rel="canonical" href="https://kgmstudio.ca/work/ascea-website.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="KGM Studio">
-<meta property="og:locale" content="en_CA">
 <meta property="og:url" content="https://kgmstudio.ca/work/ascea-website.html">
 <meta property="og:title" content="ascea.ca: the website and Help Center for the Ascea app · KGM Studio">
 <meta property="og:description" content="How KGM Studio built ascea.ca: a fast, hand-coded site that shows the app on every screen, a 50-article Help Center with steps for phone, iPad and computer, and privacy pages in English and French.">
 <meta property="og:image" content="https://kgmstudio.ca/assets/work/ascea-site-desktop.jpg">
-<meta property="og:image:alt" content="ascea.ca: the website and Help Center for the Ascea app · KGM Studio">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ascea.ca: the website and Help Center for the Ascea app · KGM Studio">
-<meta name="twitter:description" content="How KGM Studio built ascea.ca: a fast, hand-coded site that shows the app on every screen, a 50-article Help Center with steps for phone, iPad and computer, and privacy pages in English and French.">
-<meta name="twitter:image" content="https://kgmstudio.ca/assets/work/ascea-site-desktop.jpg">
 <meta name="theme-color" content="#0B0D14">
 <link rel="icon" href="../assets/brand/favicon.ico" sizes="any">
 <link rel="icon" href="../assets/brand/mark-ember.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/brand/icon-192.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://kgmstudio.ca/#studio","name":"KGM Studio","alternateName":"kgmstudio","url":"https://kgmstudio.ca/","logo":"https://kgmstudio.ca/assets/brand/icon-512.png","image":"https://kgmstudio.ca/assets/brand/og-share.jpg?v=2","email":"hello@kgmstudio.ca","sameAs":["https://www.instagram.com/kgmstudioca/","https://www.facebook.com/kgmstudioca","https://www.linkedin.com/company/kgmstudioca/"],"description":"A Toronto studio that designs and builds websites, online stores, mobile apps and brands.","address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA"},"areaServed":["Canada","United States"],"knowsAbout":["Web design","Web development","Shopify","Ecommerce","Mobile app development","Brand identity","SEO","Website migration"]},{"@type":"WebPage","@id":"https://kgmstudio.ca/work/ascea-website.html","url":"https://kgmstudio.ca/work/ascea-website.html","name":"ascea.ca: the website and Help Center for the Ascea app · KGM Studio","description":"How KGM Studio built ascea.ca: a fast, hand-coded site that shows the app on every screen, a 50-article Help Center with steps for phone, iPad and computer, and privacy pages in English and French.","inLanguage":"en-CA","isPartOf":{"@id":"https://kgmstudio.ca/#website"},"about":{"@id":"https://kgmstudio.ca/#studio"},"primaryImageOfPage":"https://kgmstudio.ca/assets/work/ascea-site-desktop.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kgmstudio.ca/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://kgmstudio.ca/work/"},{"@type":"ListItem","position":3,"name":"ascea.ca","item":"https://kgmstudio.ca/work/ascea-website.html"}]},{"@type":"CreativeWork","@id":"https://kgmstudio.ca/work/ascea-website.html#work","name":"ascea.ca","headline":"ascea.ca: the website and Help Center for the Ascea app · KGM Studio","description":"How KGM Studio built ascea.ca: a fast, hand-coded site that shows the app on every screen, a 50-article Help Center with steps for phone, iPad and computer, and privacy pages in English and French.","url":"https://kgmstudio.ca/work/ascea-website.html","image":"https://kgmstudio.ca/assets/work/ascea-site-desktop.jpg","creator":{"@id":"https://kgmstudio.ca/#studio"},"inLanguage":"en-CA"}]}</script>
+<!-- the arriving half of the page transition: hold the frame from the first paint, before any CSS loads -->
+<script>try{var k=sessionStorage.getItem('kgm-pt');if(k){var d=document.documentElement;d.classList.add('pt-'+(k==='case'||k==='menu'||k==='grown'||k==='slide'?k:'strip'));sessionStorage.removeItem('kgm-pt');var im=sessionStorage.getItem('kgm-pt-img');if((k==='case'||k==='grown'||k==='slide')&&im)d.style.setProperty('--pt-img','url("'+im+'")')}if(sessionStorage.getItem('kgm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <!-- Lexend and JetBrains Mono are served from kgmstudio.ca (SIL Open Font License, assets/fonts/LICENSE-*.txt), so browsers never contact Google. -->
 <link rel="preload" href="../assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -33,9 +30,11 @@
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(../assets/fonts/jetbrains-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 </style>
 <link rel="stylesheet" href="../assets/site.css?v=20">
+<link rel="stylesheet" href="../assets/v2.css?v=35">
+<link rel="stylesheet" href="../assets/case.css?v=16">
 </head>
-<body>
-<div class="sky" aria-hidden="true"></div>
+<body class="k-case">
+<div class="vpt" aria-hidden="true"></div><!-- first in the page: the browser paints it with the first frame, so an arriving page never shows unmasked -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <mask id="cut"><rect width="100" height="100" fill="#fff"/><rect x="32" y="32" width="36" height="36" fill="#000"/></mask>
@@ -43,158 +42,128 @@
     <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="bar">
-    <a class="logo" href="../index.html" aria-label="kgmstudio home"><svg viewBox="0 0 84 84" aria-hidden="true"><use href="#mark"/></svg><span class="word"><b>kgm</b><span>studio</span></span></a>
-    <nav class="links" aria-label="Main">
-      <a href="../work/index.html" aria-current="page">Work</a>
-      <a href="../services.html">Capabilities</a>
-      <a href="../studio.html">Studio</a>
-    </nav>
-    <a class="btn ember small cta" href="../contact.html">Get in touch<span class="arr"><svg><use href="#arrow"/></svg></span></a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span class="bars" aria-hidden="true"><i></i><i></i></span></button>
-  </div>
-  <div class="mobile-menu" id="mobileMenu" hidden>
-    <nav class="mm-links" aria-label="Mobile"><a class="mm-link" href="../index.html" style="--i:0"><span class="n">01</span><span class="t">Home</span></a><a class="mm-link" href="../work/index.html" style="--i:1"><span class="n">02</span><span class="t">Work</span></a><a class="mm-link" href="../services.html" style="--i:2"><span class="n">03</span><span class="t">Capabilities</span></a><a class="mm-link" href="../studio.html" style="--i:3"><span class="n">04</span><span class="t">Studio</span></a><a class="mm-link" href="../contact.html" style="--i:4"><span class="n">05</span><span class="t">Contact</span></a></nav>
-    <div class="mm-foot" style="--i:5">
-      <a class="btn ember" href="../contact.html">Get in touch<span class="arr"><svg><use href="#arrow"/></svg></span></a>
-      <a class="mm-mail" href="mailto:hello@kgmstudio.ca">hello@kgmstudio.ca</a>
-    </div>
-  </div>
+<!-- Header: Menu left, wordmark centred, Toronto time and Get in touch right. Once you scroll it gathers
+     into one floating pill in the middle (as on metalab.com). -->
+<header class="vnav" id="vnav">
+  <button class="vpill" id="vMenuBtn" type="button" aria-expanded="false" aria-controls="vMenu"><span class="lbl-open">Menu</span><span class="lbl-close">Close</span></button>
+  <a class="vword" href="../index.html" aria-label="kgmstudio home"><svg viewBox="0 0 84 84" aria-hidden="true"><use href="#mark"/></svg><span><b>kgm</b>studio</span></a>
+  <div class="vright"><span class="vclock" id="vClock">Toronto</span><a class="vpill cta" href="../contact.html" aria-label="Get in touch"><span class="cta-t">Get in touch</span><svg class="cta-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg></a></div>
 </header>
 
-<main class="wrap-page">
-<section class="panel dark glow">
-  <div class="stack" style="gap:28px">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Work</a><span>/</span><span>Ascea website</span></nav>
-    <h1 class="display" style="font-size:clamp(40px,6vw,88px);max-width:17ch">A website that <span class="em">shows the app at work</span></h1>
-    <div class="chips"><span>Website</span><span>Help Center</span><span>Content</span><span>Privacy</span></div>
-    <a class="visit" href="https://ascea.ca/" target="_blank" rel="noopener">Visit ascea.ca ↗</a>
-    <div class="split" style="align-items:start">
-      <p class="lead">ascea.ca is the front door to our own app, <a href="ascea.html">Ascea</a>. It has to win over two very different readers at once: a high-school student and a careful parent. We built a fast, hand-coded site that shows the real app on a computer and a phone, a Help Center that walks through every task, and clear privacy and legal pages in English and French.</p>
-      <dl class="facts">
-        <div><dt>Client</dt><dd>KGM Studio (our own product)</dd></div>
-        <div><dt>For</dt><dd>Students, parents and guidance counsellors</dd></div>
-        <div><dt>Platform</dt><dd>Hand-coded HTML, CSS and JavaScript</dd></div>
-        <div><dt>Timeline</dt><dd>Nov 2026</dd></div>
-        <div><dt>Status</dt><dd>Live</dd></div>
-      </dl>
+<!-- Menu: the page turns cream, the moving mark gathers into a tall card in the middle,
+     the links rise on the left and the latest news slides in on the right -->
+<div class="vmenu" id="vMenu" aria-hidden="true" inert>
+  <div class="vm-media" aria-hidden="true"><video muted loop playsinline preload="none" poster="../assets/v2/hero/mark-loop-poster.jpg"><source data-src="../assets/v2/hero/mark-loop.webm" type="video/webm"><source data-src="../assets/v2/hero/mark-loop.mp4" type="video/mp4"></video></div>
+  <div class="vm-left">
+    <nav class="vm-links" aria-label="Main">
+      <a href="../services.html"><span>Capabilities</span></a>
+      <a href="../studio.html"><span>Studio</span></a>
+      <a href="../contact.html"><span>Get in touch</span></a>
+    </nav>
+    <p class="vm-label">Case studies</p>
+    <div class="vm-pills">
+      <a href="../work/ascea.html">Ascea</a><a href="../work/cootastrophe.html">Cootastrophe</a><a href="../work/ezblocks.html">EZblocks</a><a href="../work/nucap.html">NUCAP</a><a href="../work/nrs-brakes.html">NRS Brakes</a><a href="../work/modulus.html">Modulus</a><a href="../work/spidertech.html">SpiderTech</a><a href="../work/tummy-tape.html">Tummytape</a><a href="../work/kg-marfil-photography.html">KG Marfil</a><a href="../work/index.html">All work</a>
     </div>
   </div>
-  <div class="hero-shot" style="background:radial-gradient(ellipse 80% 90% at 15% 100%, rgba(47,214,163,0.45), rgba(20,64,63,0.3) 45%, #0B0D14 80%);margin-top:48px">
-    <div class="device-pair">
-      <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>ascea.ca</span></div><img src="../assets/work/ascea-site-desktop.jpg" width="1440" height="900" alt="The ascea.ca homepage on desktop"></div>
-      <img class="phone" src="../assets/work/ascea-site-mobile.jpg" width="780" height="1688" alt="The ascea.ca homepage on a phone">
-    </div>
+  <div class="vm-cards">
+    <a class="vm-card" href="../work/ascea.html"><span class="vm-k">Our app</span><span class="vm-row"><span class="vm-t">Ascea is on the App Store, iPad and the web.</span><img src="../assets/v2/thumbs/ascea-panel.jpg" alt="" loading="lazy"></span></a>
+    <a class="vm-card" href="../work/cootastrophe.html"><span class="vm-k">Our app</span><span class="vm-row"><span class="vm-t">Cootastrophe: a gloomy pigeon who holds your worries.</span><img src="../assets/v2/thumbs/coot-panel.jpg" alt="" loading="lazy"></span></a>
+    <a class="vm-card" href="../work/ezblocks.html"><span class="vm-k">New case study</span><span class="vm-row"><span class="vm-t">EZblocks: a hand-built WordPress theme.</span><img src="../assets/v2/thumbs/ez-panel.jpg" alt="" loading="lazy"></span></a>
+    <a class="vm-card" href="mailto:hello@kgmstudio.ca"><span class="vm-k">Say hello</span><span class="vm-row"><span class="vm-t">hello@kgmstudio.ca</span></span></a>
   </div>
+</div>
+
+<main class="wrap-page" id="main">
+<div class="cs">
+
+<section class="cs-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Work</a><span>/</span><span>Ascea website</span></nav>
+  <h1 class="cs-title">ascea.ca</h1>
+  <dl class="cs-meta">
+    <div><dt>Project type</dt><dd>Website for our own app, hand-coded</dd></div>
+    <div><dt>Stage</dt><dd>Live</dd></div>
+    <div><dt>Deliverables</dt><dd>Website, Help Center, content, privacy and legal pages</dd></div>
+    <div><dt>Visit</dt><dd><a href="https://ascea.ca/" target="_blank" rel="noopener">ascea.ca ↗</a></dd></div>
+  </dl>
 </section>
 
-<section class="panel cream reveal">
-  <div class="chapter">
-    <div class="stack">
-      <span class="eyebrow">01 · The pitch</span>
-      <h2 class="h3" style="font-size:clamp(28px,3.4vw,44px)">Show the real app, on the screens people use</h2>
-      <p>Every section pairs a browser and a phone with real screenshots of the app, so visitors see exactly what they'll get. The copy speaks to students first, with a section of its own for parents.</p>
-      <ul class="ticks">
-        <li>Real app screenshots, re-shot whenever the app changes</li>
-        <li>Sections for stories, the planner, the helper, parents and Plus</li>
-        <li>Hand-coded and self-hosted fonts: quick to load, nothing sent to Google</li>
-        <li>A "Stay in the loop" sign-up with double opt-in</li>
-      </ul>
-    </div>
-    <figure class="visual real" style="margin:0"><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>ascea.ca</span></div><img src="../assets/work/features/ascea-site-1.jpg" width="1440" height="900" alt="The section on using Ascea on a computer, with two browser screenshots of the app." loading="lazy"></div><figcaption>The computer and iPad section, with the real app side by side.</figcaption></figure>
-  </div>
+<figure class="cs-hero" style="margin-top:0"><img src="../assets/ascea-site-hero.jpg?v=4" width="2400" height="1350" fetchpriority="high" alt="The ascea.ca homepage in a browser on a computer, with the same page on a phone in front"></figure>
+
+<section class="cs-mission">
+  <span class="lbl">The goal</span>
+  <p>One front door that wins over a high-school student and a careful parent at the same time.</p>
 </section>
 
-<section class="panel dark reveal">
-  <div class="chapter flip">
-    <div class="stack">
-      <span class="eyebrow">02 · Help Center</span>
-      <h2 class="h3" style="font-size:clamp(28px,3.4vw,44px)">Help written for <span class="em">a 13-year-old alone</span></h2>
-      <p>The Help Center has an article for every task, written in plain words. Each one has its own steps for a phone, an iPad and a computer, with screenshots of the real app and rings and arrows on the exact button to tap.</p>
-      <ul class="ticks">
-        <li>50 articles for students and parents, with search and filters</li>
-        <li>Phone, iPad and computer steps, chosen for the visitor's device</li>
-        <li>Over 500 screenshots, shot automatically from the app itself</li>
-        <li>Linked from the app's helper, so an answer can open the full guide</li>
-      </ul>
-    </div>
-    <figure class="visual real" style="margin:0"><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>ascea.ca/help</span></div><img src="../assets/work/features/ascea-site-2.jpg" width="1440" height="900" alt="The Help Center home: a search box, filters for students and parents, and article groups." loading="lazy"></div><figcaption>The Help Center: search, a filter for students or parents, and every task grouped.</figcaption></figure>
-  </div>
+<section class="cs-intro" style="padding-top:0">
+  <span class="lbl">Introduction</span>
+  <p>ascea.ca is the website for our own app, <a href="ascea.html">Ascea</a>. We built a fast, hand-coded site that shows the real app on a computer and a phone, a Help Center that walks through every task, and clear privacy and legal pages in English and French.</p>
 </section>
 
-<section class="panel cream reveal">
-  <div class="chapter">
-    <div class="stack">
-      <span class="eyebrow">03 · Trust</span>
-      <h2 class="h3" style="font-size:clamp(28px,3.4vw,44px)">Privacy in plain words, for parents</h2>
-      <p>Most users are minors, so parents need to trust the app before their child signs up. The site explains what Ascea keeps and why in plain words, and the full legal pages back it up.</p>
-      <ul class="ticks">
-        <li>A "Privacy by design" section: stored in Canada, no ads, no trackers</li>
-        <li>Privacy policy, Terms and the parent consent page, in English and French</li>
-        <li>The page parents use to approve a child under 14</li>
-        <li>Newsletter confirm and unsubscribe pages that respect Canada's anti-spam law</li>
-      </ul>
-    </div>
-    <figure class="visual real" style="margin:0"><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>ascea.ca</span></div><img src="../assets/work/features/ascea-site-3.jpg" width="1440" height="900" alt="The privacy section: six cards on storage in Canada, no tracking, voice, the planner, AI and deleting an account." loading="lazy"></div><figcaption>Six plain promises, each backed by the privacy policy.</figcaption></figure>
-  </div>
+<section class="cs-chapter">
+  <span class="lbl">The pitch</span>
+  <h2>Show the real app, on the screens people use. <span class="dim">Every section pairs a browser and a phone with real screenshots, re-shot whenever the app changes.</span></h2>
 </section>
 
-<section class="panel dark glow reveal">
-  <div class="split" style="margin-bottom:36px">
-    <div class="stack"><span class="eyebrow">Results</span><h2 class="h2">One site for <span class="em">students and parents</span></h2></div>
-    <p class="lead">ascea.ca explains the app, answers how-to questions before they reach support, and gives parents what they need to say yes.</p>
-  </div>
-  <div class="results">
-    <div class="result e"><b>50</b><span>Help Center articles</span></div>
-    <div class="result"><b>3</b><span>devices covered in every guide</span></div>
-    <div class="result"><b>2</b><span>languages for the legal pages</span></div>
-    <div class="result"><b>0</b><span>ads or tracking cookies</span></div>
-  </div>
+<div class="cs-wide">
+  <div class="cs-tile t-teal"><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>ascea.ca</span></div><img src="../assets/work/features/ascea-site-1.jpg" alt="The section on using Ascea on a computer, with two browser screenshots of the app" loading="lazy"></div></div>
+  <p class="cap">The copy speaks to students first, with a section of its own for parents. Fonts are self-hosted, so pages load quickly and nothing is sent to Google, and a "Stay in the loop" sign-up uses double opt-in.</p>
+</div>
+
+<section class="cs-chapter">
+  <span class="lbl">Help Center</span>
+  <h2>Help written for a 13-year-old on their own. <span class="dim">An article for every task, with steps for a phone, an iPad and a computer.</span></h2>
 </section>
 
-<section class="panel cream reveal">
-  <a class="next" href="ascea.html"><div class="stack" style="gap:8px"><span class="eyebrow">Next case study</span><span class="h2">Ascea</span></div><span class="btn ink">View project<span class="arr"><svg><use href="#arrow"/></svg></span></span></a>
+<div class="cs-wide">
+  <div class="cs-tile t-mint"><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>ascea.ca/help</span></div><img src="../assets/work/features/ascea-site-2.jpg" alt="The Help Center home: a search box, filters for students and parents, and article groups" loading="lazy"></div></div>
+  <p class="cap">Each article has screenshots of the real app, with rings and arrows on the exact button to tap. Over 500 of them are shot automatically from the app itself, and the app's helper links straight to the full guide.</p>
+</div>
+
+<section class="cs-chapter">
+  <span class="lbl">Trust</span>
+  <h2>Privacy in plain words, for parents. <span class="dim">Most users are minors, so parents need to trust the app before their child signs up.</span></h2>
 </section>
+
+<div class="cs-wide">
+  <div class="cs-tile t-sage"><div class="browser"><div class="chrome"><i></i><i></i><i></i><span>ascea.ca</span></div><img src="../assets/work/features/ascea-site-3.jpg" alt="The privacy section: six cards on storage in Canada, no tracking, voice, the planner, AI and deleting an account" loading="lazy"></div></div>
+  <p class="cap">Six plain promises, each backed by the privacy policy. The Terms, the privacy policy and the page parents use to approve a child under 14 come in English and French, and the newsletter pages follow Canada's anti-spam law.</p>
+</div>
+
+<section class="cs-impact">
+  <div class="top">
+    <span class="lbl">Impact</span>
+    <div><h2>One site for students and parents</h2><p>ascea.ca explains the app, answers how-to questions before they reach support, and gives parents what they need to say yes.</p></div>
+  </div>
+  <div class="row"><b>50</b><span>Help Center articles</span></div>
+  <div class="row"><b>3</b><span>devices covered in every guide</span></div>
+  <div class="row"><b>2</b><span>languages for the legal pages</span></div>
+  <div class="row"><b>0</b><span>ads or tracking cookies</span></div>
+</section>
+
+<a class="cs-next" href="ascea.html">
+  <div class="marq" aria-hidden="true"><span>Next case study</span><span>Next case study</span><span>Next case study</span><span>Next case study</span></div>
+  <figure><img src="../assets/v2/thumbs/ascea-panel.jpg" alt="Ascea, the app" loading="lazy"><figcaption>Ascea <span>Next case study</span></figcaption></figure>
+</a>
+</div>
+<!-- the cover is one picture (assets/ascea-site-hero.jpg: the site in a browser with the phone in front, on Ascea's teal light), also used by the All work card, so the card grows exactly into it -->
 
 </main>
 
-<footer class="site">
-  <div class="big" aria-hidden="true"><b>kgm</b><span>studio</span></div>
-  <div class="foot-top">
-    <div class="foot-brand">
-      <p>A digital studio for websites, online stores, apps and brands. Based in Toronto, working with clients across Canada and the US.</p>
-      <a class="btn ember small" href="../contact.html">Get in touch<span class="arr"><svg><use href="#arrow"/></svg></span></a>
-    </div>
-    <nav class="foot-cols" aria-label="Footer">
-      <div>
-        <p class="foot-h">Studio</p>
-        <a href="../work/index.html">Work</a>
-        <a href="../services.html">Capabilities</a>
-        <a href="../studio.html">Studio</a>
-        <a href="../contact.html">Contact</a>
-      </div>
-      <div>
-        <p class="foot-h">Say hello</p>
-        <a href="mailto:hello@kgmstudio.ca">hello@kgmstudio.ca</a>
-        <span>Toronto, Canada</span>
-      </div>
+<footer class="vfoot">
+  <div class="vf-top">
+    <p class="vf-say">Have something to launch?<br><a href="../contact.html">Let's talk<span class="arr"><svg><use href="#arrow"/></svg></span></a></p>
+    <nav class="vf-cols" aria-label="Footer">
+      <div><p class="vf-h">Studio</p><a href="../work/index.html">Work</a><a href="../services.html">Capabilities</a><a href="../studio.html">Studio</a><a href="../contact.html">Contact</a></div>
+      <div><p class="vf-h">Follow</p><a href="https://www.instagram.com/kgmstudioca/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.facebook.com/kgmstudioca" rel="me noopener" target="_blank">Facebook</a><a href="https://www.linkedin.com/company/kgmstudioca/" rel="me noopener" target="_blank">LinkedIn</a></div>
+      <div><p class="vf-h">Say hello</p><a href="mailto:hello@kgmstudio.ca">hello@kgmstudio.ca</a><span>Toronto, Canada</span></div>
     </nav>
   </div>
-  <div class="foot-connect">
-    <p class="foot-h">Follow KGM Studio</p>
-    <div class="social">
-        <a href="https://www.instagram.com/kgmstudioca/" aria-label="KGM Studio on Instagram" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a>
-        <a href="https://www.facebook.com/kgmstudioca" aria-label="KGM Studio on Facebook" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg></a>
-        <a href="https://www.linkedin.com/company/kgmstudioca/" aria-label="KGM Studio on LinkedIn" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5.3 8.2h3v10.3h-3zM6.8 3.6a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.2 8.2h2.9v1.4c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v5.8h-3v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7v5.2h-2.9z"/></svg></a>
-    </div>
-  </div>
-  <div class="foot-legal">
-    <a href="../privacy.html">Privacy</a>
-    <span>© 2026 KGM Studio · Toronto, Canada</span>
-  </div>
+  <div class="vf-legal"><a href="../privacy.html">Privacy</a><span>© 2026 KGM Studio · Toronto, Canada</span></div>
 </footer>
-<script src="../assets/site.js?v=14"></script>
+
+<!-- page transition: a cream frame closes in from every edge with rounded inner corners, then opens on the next page -->
+<script src="../assets/v2.js?v=54"></script>
 </body>
 </html>

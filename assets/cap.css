@@ -1,0 +1,125 @@
+/* Capabilities (services.html), in the order of Metalab's What we do page (notes in METALAB-NOTES.md):
+   centred title, the showreel that opens with the scroll, a paragraph and a drifting strip of launches,
+   what-we-do rows with a video on hover, three capability columns, a giant marquee, principles as
+   hover columns, impact numbers. */
+.k-services main > .cap { padding: 0 var(--pad); color: var(--cream); }
+.cap .lbl { font: 400 12px/1.4 var(--sans); color: var(--cream); }
+.cap .dim { color: var(--ash); }
+
+/* 1. title, centred, then the film */
+.cap-hero { padding: clamp(150px, 16vw, 240px) 0 clamp(48px, 5vw, 80px); text-align: center; }
+.cap-hero h1 { margin: 0 auto; max-width: 16ch; font-weight: 200; font-size: clamp(44px, 6.4vw, 112px); line-height: .98; letter-spacing: -.05em; color: var(--cream); }
+
+.cap-film { margin: 0 calc(-1 * var(--pad)); height: 56.25vw; max-height: 100vh; overflow: hidden; background: #000; position: relative; cursor: none; outline: none; }
+.cap-film > video, .cap-film .film-cover video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cap-film .film-cover { position: absolute; inset: 0; z-index: 2; background: #000; transition: opacity .5s ease, visibility .5s; }
+.cap-film .film-cover::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .22); transition: background .3s; }
+.cap-film.hover .film-cover::after { background: rgba(0, 0, 0, .38); }
+.cap-film.playing .film-cover { opacity: 0; visibility: hidden; }
+.cap-film .film-meta { position: absolute; z-index: 1; left: clamp(16px, 2.4vw, 40px); bottom: clamp(14px, 2vw, 34px); font: 400 13px/1 var(--sans); color: rgba(247, 244, 240, .8); }
+.cap-film .film-cursor { position: absolute; z-index: 3; left: 0; top: 0; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: var(--cream); pointer-events: none;
+  transform: translate(var(--x, -200px), var(--y, -200px)) scale(var(--s, 0)); transition: transform .25s var(--out); }
+.cap-film .film-cursor::before { content: ""; position: absolute; inset: 0; margin: auto; width: 26px; height: 30px; transform: translateX(2px); background: var(--night); clip-path: polygon(14% 0, 100% 50%, 14% 100%); }
+.cap-film.playing .film-cursor::before { width: 22px; height: 26px; transform: none; clip-path: none; background: linear-gradient(90deg, var(--night) 0 34%, transparent 34% 66%, var(--night) 66%); }
+.cap-film.hover .film-cursor { --s: 1; }
+.cap-film .film-tap { display: none; }
+.cap-film .film-sound { position: absolute; z-index: 4; left: 50%; bottom: clamp(16px, 3.6%, 46px); transform: translateX(-50%); width: 80px; height: 47px; padding: 0 16px; border: 0; border-radius: 50px;
+  background: rgba(185, 185, 185, .2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; cursor: pointer; display: none; align-items: center; justify-content: center; }
+.cap-film.playing .film-sound { display: flex; }
+.cap-film .film-sound svg { width: 28px; height: 28px; stroke-width: 1.6; }
+.cap-film .film-sound .off, .cap-film.muted .film-sound .on { display: none; }
+.cap-film.muted .film-sound .off { display: inline; }
+.cap-film:focus-visible { outline: 2px solid var(--ember); outline-offset: 4px; }
+@media (hover: none) {
+  .cap-film { cursor: pointer; } .cap-film .film-cursor { display: none; }
+  .cap-film .film-tap { display: block; position: absolute; z-index: 1; right: 14px; bottom: 14px; width: 52px; height: 52px; border-radius: 50%; background: var(--cream); }
+  .cap-film .film-tap::before { content: ""; position: absolute; inset: 0; margin: auto; width: 15px; height: 18px; transform: translateX(1px); background: var(--night); clip-path: polygon(14% 0, 100% 50%, 14% 100%); }
+}
+
+/* 2. a paragraph, then our launches drifting sideways (drag to move them) */
+.cap-since { padding: clamp(100px, 11vw, 190px) 0 clamp(60px, 7vw, 110px); }
+.cap-since > p { margin: 0 0 clamp(50px, 6vw, 96px) auto; max-width: 30ch; width: min(100%, 72%); font-weight: 300; font-size: clamp(26px, 3vw, 52px); line-height: 1.18; letter-spacing: -.03em; }
+.cap-drift { margin: 0 calc(-1 * var(--pad)); overflow: hidden; }
+.cap-drift .track { display: flex; gap: var(--gap, 14px); width: max-content; will-change: transform; padding: 0 var(--pad); }
+.cap-drift a { position: relative; flex: none; width: clamp(240px, 26vw, 460px); aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: var(--carbon); color: var(--cream); text-decoration: none; }
+.cap-drift a:nth-child(3n+2) { aspect-ratio: 3 / 4; width: clamp(180px, 19vw, 340px); }
+.cap-drift img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; transition: transform .8s var(--out); }
+.cap-drift a:hover img { transform: scale(1.04); }
+.cap-drift span { position: absolute; left: 14px; bottom: 12px; font-size: 13px; text-shadow: 0 1px 12px rgba(0, 0, 0, .6); }
+
+/* 3. what we do: hairline rows; hovering one turns it grey and plays a small video in the middle */
+.cap-what { padding: clamp(60px, 7vw, 120px) 0; }
+.cap-what ol { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid rgba(247, 244, 240, .16); }
+.cap-what li { border-bottom: 1px solid rgba(247, 244, 240, .16); }
+.cap-what a { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; min-height: clamp(130px, 12vw, 200px); padding: 24px clamp(10px, 1.4vw, 20px);
+  color: var(--cream); text-decoration: none; transition: background .3s; }
+.cap-what h2 { margin: 0; font-weight: 300; font-size: clamp(30px, 3.6vw, 64px); letter-spacing: -.04em; line-height: 1; position: relative; z-index: 1; }
+.cap-what p { margin: 0 0 0 auto; max-width: 36ch; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.5; color: var(--ash); position: relative; z-index: 1; transition: color .3s; }
+.cap-what video { position: absolute; left: 50%; top: 50%; width: clamp(180px, 17vw, 300px); aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; transform: translate(-50%, -50%) scale(.9); opacity: 0; pointer-events: none;
+  transition: opacity .35s, transform .5s var(--out); z-index: 2; }
+.cap-what a:hover, .cap-what a:focus-visible { background: #1A1C24; }
+.cap-what a:hover p { color: var(--cream); }
+.cap-what a:hover video, .cap-what a:focus-visible video { opacity: 1; transform: translate(-50%, -50%); }
+.cap-what a:focus-visible { outline: 2px solid var(--ember); outline-offset: -2px; }
+
+/* 4. three columns of what goes into the work */
+.cap-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: clamp(40px, 5vw, 90px) 0 clamp(80px, 9vw, 150px); }
+.cap-cols h3 { margin: 0 0 16px; font: 400 13px/1.4 var(--sans); color: var(--cream); }
+.cap-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cap-cols li { font-size: 13px; color: var(--ash); }
+
+/* 5. a giant marquee */
+.cap-marq { margin: 0 calc(-1 * var(--pad)); overflow: hidden; padding: clamp(20px, 3vw, 50px) 0; border-block: 1px solid rgba(247, 244, 240, .12); }
+.cap-marq div { display: flex; width: max-content; animation: cap-marq 38s linear infinite; }
+.cap-marq span { flex: none; padding-right: .6em; font-weight: 200; font-size: clamp(64px, 11vw, 200px); line-height: 1; letter-spacing: -.05em; white-space: nowrap; color: var(--cream); }
+.cap-marq span::after { content: "·"; padding-left: .6em; color: var(--ember); }
+@keyframes cap-marq { to { transform: translateX(-50%); } }
+
+/* 6. principles: thin numbered columns; the one you point at widens and shows its paragraph */
+.cap-prin { padding: clamp(110px, 12vw, 200px) 0 clamp(60px, 7vw, 120px); }
+.cap-prin .top { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(40px, 5vw, 80px); }
+.cap-prin .top p { margin: 0; max-width: 24ch; font-weight: 300; font-size: clamp(26px, 3vw, 52px); line-height: 1.18; letter-spacing: -.03em; }
+.cap-prin .top a { flex: none; color: var(--cream); text-decoration: none; font-size: 14px; border-bottom: 1px solid rgba(247, 244, 240, .4); padding-bottom: 3px; }
+.cap-prin .top a:hover { color: var(--ember); border-color: var(--ember); }
+.cap-prin .arr svg { width: 10px; height: 10px; }
+.cap-prin ol { list-style: none; margin: 0; padding: 0; display: flex; height: clamp(360px, 34vw, 520px); border-top: 1px solid rgba(247, 244, 240, .16); }
+.cap-prin li { position: relative; flex: 1 1 0; min-width: 0; padding: 18px clamp(12px, 1.4vw, 22px); border-right: 1px solid rgba(247, 244, 240, .16); overflow: hidden; outline: none;
+  transition: flex-grow .7s var(--out), background .3s; display: flex; flex-direction: column; }
+.cap-prin li:first-child { border-left: 1px solid rgba(247, 244, 240, .16); }
+.cap-prin b { font: 400 12px/1 var(--sans); color: var(--ember); }
+.cap-prin h3 { margin: auto 0 0; font-weight: 300; font-size: clamp(18px, 1.6vw, 26px); line-height: 1.15; letter-spacing: -.02em; color: var(--cream); max-width: 14ch; }
+.cap-prin li p { margin: 0; max-height: 0; opacity: 0; max-width: 34ch; font-size: 14px; line-height: 1.5; color: var(--ash); transition: max-height .6s var(--out), opacity .4s, margin .6s var(--out); }
+.cap-prin ol:not(:hover):not(:focus-within) li:first-child, .cap-prin li:hover, .cap-prin li:focus { flex-grow: 2.6; background: #14161D; }
+.cap-prin ol:not(:hover):not(:focus-within) li:first-child p, .cap-prin li:hover p, .cap-prin li:focus p { max-height: 10em; opacity: 1; margin-top: 14px; }
+.cap-prin li:focus-visible { box-shadow: inset 0 0 0 2px var(--ember); }
+
+/* 7. impact */
+.cap-impact { padding: clamp(80px, 9vw, 160px) 0 clamp(90px, 10vw, 170px); }
+.cap-impact h2 { margin: 0 0 clamp(36px, 4vw, 64px); font-weight: 300; font-size: clamp(26px, 3vw, 52px); letter-spacing: -.03em; line-height: 1.1; max-width: 20ch; }
+.cap-impact .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(247, 244, 240, .16); }
+.cap-impact .row div { display: grid; gap: 14px; padding: 22px clamp(12px, 1.4vw, 22px) 0 0; border-right: 1px solid rgba(247, 244, 240, .16); padding-left: clamp(12px, 1.4vw, 22px); }
+.cap-impact .row div:first-child { padding-left: 0; }
+.cap-impact .row div:last-child { border-right: 0; }
+.cap-impact b { font-weight: 200; font-size: clamp(80px, 10vw, 180px); line-height: .9; letter-spacing: -.06em; color: var(--ember); }
+.cap-impact span { font-size: 14px; color: var(--ash); max-width: 22ch; }
+
+@media (max-width: 860px) {
+  .cap-hero { text-align: left; }
+  .cap-hero h1 { margin: 0; }
+  .cap-film { height: 56.25vw; }
+  .cap-film .film-sound { width: 56px; height: 34px; padding: 0 12px; bottom: 12px; }
+  .cap-film .film-sound svg { width: 20px; height: 20px; }
+  .cap-since > p { width: 100%; }
+  .cap-what a { grid-template-columns: 1fr; gap: 10px; min-height: 0; padding: 26px 0; }
+  .cap-what p { margin: 0; }
+  .cap-what video { display: none; }
+  .cap-cols { grid-template-columns: 1fr; gap: 34px; }
+  .cap-prin .top { flex-direction: column; align-items: start; }
+  .cap-prin ol { flex-direction: column; height: auto; }
+  .cap-prin li { border-right: 0; border-left: 0 !important; border-bottom: 1px solid rgba(247, 244, 240, .16); padding: 20px 0; flex: none; background: none !important; }
+  .cap-prin h3 { margin-top: 10px; max-width: none; }
+  .cap-prin li p { max-height: none; opacity: 1; margin-top: 10px; }
+  .cap-impact .row { grid-template-columns: 1fr; }
+  .cap-impact .row div { border-right: 0; border-bottom: 1px solid rgba(247, 244, 240, .16); padding: 22px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cap-marq div { animation: none; } .cap-prin li, .cap-prin li p { transition: none; } }
