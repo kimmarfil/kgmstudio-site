@@ -35,7 +35,7 @@
 @media (prefers-reduced-motion: reduce) { .mo-draw path { stroke-dashoffset: 0; } .mo-draw span { opacity: 1; transform: none; } }
 
 /* the section library: every section of the store on one wall, tilted, drifting slowly down it and back (Robinhood's mosaic) */
-.cs-wide .cs-tile.mo-mosaic { aspect-ratio: 16 / 9; width: 100%; background: #1E1E1E; }
+.cs-wide .cs-tile.mo-mosaic { align-self: start; aspect-ratio: 16 / 9; width: 100%; background: #1E1E1E; }
 .mo-wall { position: absolute; left: 50%; top: 0; width: 118%; margin-left: -59%; transform: rotate(-7deg); transform-origin: 50% 0; }
 .mo-wall img { display: block; width: 100%; height: auto; animation: mo-drift 46s ease-in-out infinite alternate; }
 @keyframes mo-drift { from { transform: translateY(-4%); } to { transform: translateY(calc(-100% + 62cqw)); } }

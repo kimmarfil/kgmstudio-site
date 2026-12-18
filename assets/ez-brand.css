@@ -87,5 +87,7 @@
 /* phones: case.css drops the pair cards' min height (their screenshots set it), but these two only hold a
    drawing that fills the card, so they collapsed to a strip with a tiny block in the corner; keep them square */
 @media (max-width: 860px) {
-  .cs-pair.ez .cs-tile:has(> .ez-loop) { aspect-ratio: 1 / 1; min-height: 0; }
+  .cs-pair.ez .cs-tile.ez-draw { min-height: 0; width: 100%; }
+  /* an in-flow spacer, not aspect-ratio: iPhone Safari ignores aspect-ratio on a stretched grid card */
+  .cs-pair.ez .cs-tile.ez-draw::before { content: ""; display: block; padding-top: 100%; }
 }

@@ -99,7 +99,8 @@
   .cs-intro, .cs-chapter, .cs-impact .top { grid-template-columns: 1fr; gap: 10px; }
   .cs-pair, .cs-pair.flip { grid-template-columns: 1fr; }
   .cs-pair .cap, .cs-pair.flip .cap { grid-column: 1; }
-  .cs-pair .cs-tile { min-height: 0; }
+  .cs-pair .cs-tile { min-height: 0; width: 100%; justify-self: stretch; }   /* full width always: iPhone Safari otherwise sized a card's width from its height (aspect-ratio) and shrank it to a small square */
+  .cs-pair .cs-tile.bleed::before { content: ""; display: block; padding-top: 56.25%; }   /* its photo or video lies over the card, so it needs an in-flow spacer (not aspect-ratio, which iPhone Safari ignores here) or it collapses to 0 */
   .cs-impact .row { grid-template-columns: 1fr 1.3fr; }
   .cs-impact .row b { grid-column: 1; justify-self: start; }
   .cs-hero { height: min(125vw, 100vh); }   /* 4:5 tall, never taller than the screen, always full width */
@@ -130,8 +131,8 @@
 /* demos filmed like Suno's: the camera zooms in on what is happening and back out; the video carries the tile's colour */
 .cs-tile.zoomtile { padding: 0; transition: background-color .4s linear; }
 .cs-pair .cs-tile.zoomtile { min-height: clamp(360px, 46vw, 860px); }
-.cs-wide .cs-tile.zoomtile { aspect-ratio: 16 / 10; width: 100%; }
-@media (max-width: 860px) { .cs-pair .cs-tile.zoomtile { min-height: 0; aspect-ratio: 1 / 1; } }
+.cs-wide .cs-tile.zoomtile { aspect-ratio: 16 / 10; width: 100%; align-self: start; }
+@media (max-width: 860px) { .cs-pair .cs-tile.zoomtile { min-height: 0; aspect-ratio: 1 / 1; align-self: start; } }   /* align-self: start, so iPhone Safari applies the ratio instead of stretching */
 .cs-tile.zoomtile > video.zdemo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
 /* thinner bezels than the v1 frame: closer to a real iPhone 15/16 (glass edge about 2.5% of the width) */
 .cs .iphone-body { padding: 2.6cqw; border-radius: 15.2cqw; }
