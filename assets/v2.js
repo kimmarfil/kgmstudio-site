@@ -397,27 +397,8 @@
     document.querySelectorAll('[data-count]').forEach(function (el) { cio.observe(el); });
   }
 
-  /* ---------- the live site's contact form, screenshot zoom and copy-email button (unchanged) ---------- */
-  // Contact form: sent through FormSubmit to hello@kgmstudio.ca, without leaving the page
-  var form = document.getElementById('inquiry');
-  if (form) form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var st = document.getElementById('inqStatus'), btn = form.querySelector('button[type=submit]'), bad = null;
-    ['name', 'email', 'message'].forEach(function (n) {
-      var el = form.elements[n], ok = el.value.trim() && (n !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
-      el.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = el;
-    });
-    if (bad) { st.className = 'status err'; st.textContent = 'Please add your name, a valid email and a message.'; bad.focus(); return; }
-    if (form.elements._honey.value) return; // bots fill the hidden field
-    var data = {}; new FormData(form).forEach(function (v, k) { data[k] = v; });
-    data._replyto = data.email;
-    btn.disabled = true; st.className = 'status'; st.textContent = 'Sending…';
-    fetch('https://formsubmit.co/ajax/hello@kgmstudio.ca', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw j; }); })
-      .then(function () { form.reset(); st.className = 'status ok'; st.textContent = 'Thanks, your message is on its way. We’ll reply by email soon.'; })
-      .catch(function () { st.className = 'status err'; st.textContent = 'That didn’t send. Please email us at hello@kgmstudio.ca instead.'; })
-      .then(function () { btn.disabled = false; });
-  });
+  /* ---------- screenshot zoom and copy-email button (unchanged) ---------- */
+  // (the contact form is handled by contact.js, on the Contact page only)
 
   // Tap a screenshot to see it large (on phones it can be scrolled sideways)
   var shots = document.querySelectorAll('.chapter .visual.real img, .hero-shot .browser img');
