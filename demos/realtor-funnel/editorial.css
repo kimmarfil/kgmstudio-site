@@ -109,7 +109,7 @@ body[data-mode=sell] .m-buy,body[data-mode=buy] .m-sell{opacity:0}
 /* About */
 .about-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);gap:clamp(36px,7vw,104px);align-items:center}
 .portrait{margin:0;position:relative;max-width:440px}
-.portrait img{width:100%;aspect-ratio:4/5.2;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 0 0}
+.portrait img{width:100%;height:auto;aspect-ratio:4/5.2;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 0 0}
 .portrait figcaption{margin-top:12px;font:italic 400 14px var(--serif);color:var(--taupe)}
 .about-copy>p{font-size:19px;max-width:48ch}
 .facts{margin:28px 0 18px}
@@ -172,7 +172,7 @@ dialog p{font-size:15.5px}
   .hero{padding-top:20px}
   .hero-grid{grid-template-columns:1fr;gap:28px}
   .media{order:-1}
-  .arch{aspect-ratio:4/3.6;border-radius:999px 999px 0 0 / 70% 70% 0 0}
+  .arch{aspect-ratio:16/9;border-radius:999px 999px 0 0 / 90% 90% 0 0}
   .caption{display:none}
   .copy{padding-top:0}
   .watermark{top:auto;bottom:40%;font-size:34vw}
@@ -197,3 +197,27 @@ dialog p{font-size:15.5px}
 .pick{--pk-bg:var(--cream);--pk-ink:var(--ink);--pk-line:var(--sand);--pk-on:var(--ink);--pk-on-ink:var(--cream);--pk-q:var(--ink);--pk-font:var(--sans);--pk-r:0}
 .book-photo .m-sell{object-position:74% 60%}
 .book-photo .m-buy{object-position:86% 55%}
+
+/* Phones and tablets: a smaller upright 4:5 portrait, so it does not take a whole screen to scroll past. */
+@media(max-width:900px){.portrait{max-width:280px;margin-left:auto;margin-right:auto}.portrait img{height:auto;aspect-ratio:4/5;object-position:50% 20%}}
+
+
+/* Desktop hero: the form sits in the right column beside the headline, so it shows without scrolling.
+   The arched photo moves under the intro on the left. */
+@media(min-width:901px){
+  .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"pick form" "h1 form" "lede form" "media media";grid-template-rows:auto auto 1fr auto;column-gap:clamp(40px,5vw,80px);row-gap:0;align-items:start}
+  .copy{display:contents}
+  .pick{grid-area:pick;padding-top:clamp(16px,2.5vw,40px)}
+  .hero-grid h1{grid-area:h1;max-width:none;font-size:clamp(44px,4.9vw,72px)}
+  .lede{grid-area:lede;margin-bottom:0}
+  #lead,#done{grid-area:form;margin-top:clamp(16px,2.5vw,40px);box-shadow:0 30px 60px -40px rgba(42,36,31,.45)}
+  .media{grid-area:media;margin-top:clamp(40px,5vw,64px)}
+  .arch{aspect-ratio:21/8;border-radius:999px 999px 0 0 / 100% 100% 0 0}
+  .arch .m-sell{object-position:60% 70%}
+  .arch .m-buy{object-position:65% 62%}
+}
+
+/* Hero headline: always two lines, sized to its column. */
+.copy{container-type:inline-size}
+#h{max-width:none;font-size:min(72px,11.4cqi)}
+@media(min-width:901px){.hero-grid{container-type:inline-size}.hero-grid #h{font-size:min(72px,calc(6cqi - 4px))}}

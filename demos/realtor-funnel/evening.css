@@ -96,7 +96,7 @@ body[data-mode=buy] .addr{display:none}
 .inside{background:var(--cream)}
 .inside-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(36px,7vw,104px);align-items:center}
 .inside-photo{margin:0;border-radius:16px;overflow:hidden}
-.inside-photo img{width:100%;aspect-ratio:1/1.08;object-fit:cover;object-position:50% 70%}
+.inside-photo img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 70%}
 .chapters{list-style:none;counter-reset:c;margin:32px 0 0;padding:0}
 .chapters li{counter-increment:c;display:flex;gap:20px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font:500 clamp(21px,1.9vw,25px)/1.25 var(--serif)}
 .chapters li:last-child{border-bottom:1px solid var(--line)}
@@ -117,7 +117,7 @@ body[data-mode=buy] .addr{display:none}
 /* About */
 .about-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);gap:clamp(36px,7vw,104px);align-items:center}
 .portrait{margin:0;position:relative;max-width:450px}
-.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:16px}
+.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:16px}
 .portrait figcaption{position:absolute;left:14px;bottom:14px;font-size:12px;font-weight:600;color:var(--cream);background:rgba(18,19,15,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 11px}
 .about-copy>p{font-size:18.5px;max-width:48ch}
 .facts{margin:28px 0 18px}
@@ -208,3 +208,10 @@ dialog p{font-size:15px}
 
 /* Picker colours */
 .pick{--pk-bg:rgba(243,237,227,.06);--pk-ink:var(--cream);--pk-line:rgba(243,237,227,.28);--pk-on:var(--sand);--pk-on-ink:var(--ink);--pk-q:var(--cream);--pk-font:var(--sans)}
+
+/* Phones and tablets: a smaller upright 4:5 portrait, so it does not take a whole screen to scroll past. */
+@media(max-width:900px){.portrait{max-width:280px;margin-left:auto;margin-right:auto}.portrait img{height:auto;aspect-ratio:4/5;object-position:50% 20%}}
+
+/* Hero headline: always two lines, sized to its column. */
+.copy{container-type:inline-size}
+#h{max-width:none;font-size:min(88px,13.1cqi)}

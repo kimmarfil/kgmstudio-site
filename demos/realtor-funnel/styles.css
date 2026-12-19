@@ -89,7 +89,7 @@ body[data-mode=sell] .m-buy,body[data-mode=buy] .m-sell{opacity:0}
 .band{padding:clamp(64px,9vw,120px) 0}
 .inside{background:var(--mist)}
 .inside-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
-.inside-photo{position:relative;margin:0;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--line)}
+.inside-photo{position:relative;margin:0;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;background:var(--line)}
 .chapters{list-style:none;counter-reset:c;margin:34px 0 0;padding:0}
 .chapters li{counter-increment:c;display:flex;gap:18px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font:500 clamp(18px,1.7vw,21px)/1.35 var(--display);letter-spacing:-.01em}
 .chapters li:last-child{border-bottom:1px solid var(--line)}
@@ -111,7 +111,7 @@ body[data-mode=sell] .m-buy,body[data-mode=buy] .m-sell{opacity:0}
 /* About */
 .about-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
 .portrait{margin:0;position:relative;max-width:460px}
-.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
 .portrait figcaption{position:absolute;left:14px;bottom:14px;font-size:12px;font-weight:600;color:#fff;background:rgba(15,23,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 11px}
 .about-copy>p{font-size:19px;max-width:50ch}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 18px}
@@ -207,3 +207,11 @@ dialog p{font-size:15.5px}
 
 /* Picker colours */
 .pick{--pk-bg:var(--white);--pk-ink:var(--ink);--pk-line:var(--line);--pk-on:var(--forest);--pk-on-ink:#fff;--pk-q:var(--ink);--pk-font:var(--sans)}
+
+/* Phones and tablets: a smaller upright 4:5 portrait, so it does not take a whole screen to scroll past. */
+@media(max-width:900px){.portrait{max-width:280px;margin-left:auto;margin-right:auto}.portrait img{height:auto;aspect-ratio:4/5;object-position:50% 20%}}
+
+/* Hero headline: always two lines ("Before you list," / "know your numbers."), sized to its column. */
+.copy{container-type:inline-size}
+#h{max-width:none;font-size:min(72px,10.8cqi)}
+#h em{display:block}
