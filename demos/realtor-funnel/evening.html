@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free GTA home buyer and seller guides | Sample page</title>
+<meta name="description" content="Download a free guide to buying or selling a home in the Greater Toronto Area.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12130F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/ev-home.webp" imagesrcset="img/ev-home-m.webp 1000w, img/ev-home.webp 1800w" imagesizes="100vw">
+<link rel="stylesheet" href="evening.css">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body data-mode="sell" data-tpl="evening">
+
+<div class="demo">
+  <p>Sample page by KGM Studio. The agent, phone number, brokerage and reviews are placeholders, and the photos are AI-generated. <button type="button" class="demo-link" data-open-about>About this demo</button></p>
+  <nav class="tpl" aria-label="Page designs"><span>Design</span><a data-tpl="index.html" href="index.html">Modern</a><a data-tpl="editorial.html" href="editorial.html">Editorial</a><a data-tpl="evening.html" href="evening.html" aria-current="page">Evening</a></nav>
+</div>
+
+<header class="top">
+  <div class="wrap row">
+    <a class="brand" href="#top" aria-label="Maya Reyes, Sales Representative">
+      <b>Maya Reyes</b>
+      <small>Sales Representative, Sample Realty Brokerage</small>
+    </a>
+    <a class="call" href="tel:+14165550142"><span class="call-label">Call or text </span>416-555-0142</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <img class="m-sell" src="img/ev-home.webp" srcset="img/ev-home-m.webp 1000w, img/ev-home.webp 1800w" sizes="100vw" alt="">
+    <img class="m-buy" src="img/ev-couple.webp" srcset="img/ev-couple-m.webp 1000w, img/ev-couple.webp 1800w" sizes="100vw" alt="" loading="lazy">
+  </div>
+  <div class="wrap hero-grid">
+    <div class="copy">
+      <div class="switch" role="tablist" aria-label="Choose your guide">
+        <button id="tab-sell" role="tab" aria-selected="true" aria-controls="lead" data-m="sell">I'm selling</button>
+        <button id="tab-buy" role="tab" aria-selected="false" aria-controls="lead" data-m="buy">I'm buying</button>
+      </div>
+      <h1 id="h">Before you list, <em>know your numbers.</em></h1>
+      <p class="lede" id="lede"></p>
+
+      <form id="lead" class="card" novalidate>
+        <div class="two">
+          <label>First name<input id="f-name" name="name" autocomplete="given-name" required></label>
+          <label>Mobile phone<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="416-555-0123" required></label>
+        </div>
+        <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        <label class="addr">Home address <span class="opt">optional, for a free price estimate</span><input id="f-addr" name="address" autocomplete="street-address"></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input id="f-consent" type="checkbox" required> <span>Yes, text and email me the guide, and follow up about buying or selling. I can unsubscribe anytime. Sent by Maya Reyes, Sample Realty Brokerage.</span></label>
+        <button class="go" id="go" type="submit">Send me the free guide</button>
+        <p class="err" id="err" role="alert"></p>
+        <p class="safe">Demo only: nothing you type here is sent anywhere.</p>
+      </form>
+
+      <div class="done card" id="done" hidden tabindex="-1">
+        <h2 id="done-h">Your guide is on its way.</h2>
+        <p>It'll land in your texts and inbox in about a minute. Or open it now:</p>
+        <a class="go" id="dl" href="guide.html?g=sell&amp;t=evening">Open your guide</a>
+        <p class="note">In the live page, the details go to Maya's CRM, which texts and emails the guide right away and starts the follow-up shown below.</p>
+      </div>
+    </div>
+
+    <div class="cover" id="cover" aria-hidden="true">
+      <img class="m-sell" src="img/ev-living.webp" alt="">
+      <img class="m-buy" src="img/ev-living.webp" alt="" loading="lazy">
+      <span class="cover-area">Greater Toronto Area, 2027</span>
+      <b class="cover-title" id="bk-title">The Seller's Guide</b>
+      <span class="cover-by">Maya Reyes</span>
+    </div>
+  </div>
+</section>
+
+<section class="perks" aria-label="About the guide">
+  <div class="wrap perk-row">
+    <div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5M5.5 9v10h13V9M10 19v-5h4v5"/></svg><b>Written for the GTA</b><p>Land transfer tax, offer nights and condo rules, the way they work here.</p></div>
+    <div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5ZM12 6v13"/></svg><b>Six short chapters</b><p>Short enough to read on your phone, with checklists you can use.</p></div>
+    <div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.9 8 9 4.6-1.1 8-4.5 8-9V6Z M8.5 12l2.5 2.5 4.5-5"/></svg><b>Free to download</b><p>You don't have to buy or sell anything to get it.</p></div>
+    <div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v11H8l-4 3ZM9 10.5h6"/></svg><b>Stop anytime</b><p>Reply STOP or unsubscribe, and the messages end.</p></div>
+  </div>
+</section>
+
+<section class="band inside">
+  <div class="wrap inside-grid">
+    <figure class="inside-photo">
+      <img src="img/ev-living.webp" alt="A warm, dark living room at night with lit shelves and a cream sofa" loading="lazy" width="1100" height="1377">
+    </figure>
+    <div>
+      <h2 id="inside-h">What's inside the Seller's Guide</h2>
+      <p class="sub">Six short chapters with no jargon, written for how things actually work around Toronto.</p>
+      <ol class="chapters" id="chapters"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band after">
+  <div class="wrap after-grid">
+    <div>
+      <h2>What happens <em>after you download</em></h2>
+      <p class="sub">You'll hear from me a few times, and each message has something useful in it. When you want to talk, just reply.</p>
+      <ol class="timeline" id="steps"></ol>
+    </div>
+    <div class="iphone" id="iphone" role="img" aria-label="Example text messages from Maya on an iPhone"></div>
+  </div>
+</section>
+
+<section class="band about">
+  <div class="wrap about-grid">
+    <figure class="portrait">
+      <img src="img/ev-agent.webp" alt="Sample agent photo" loading="lazy" width="900" height="1126">
+      <figcaption>Sample photo, AI-generated</figcaption>
+    </figure>
+    <div class="about-copy">
+      <h2>Hi, <em>I'm Maya.</em></h2>
+      <p>I help people buy and sell homes in Toronto, North York and Vaughan. My job is to make sure you understand each step before you take it, and that you never feel rushed into a decision.</p>
+      <dl class="facts">
+        <div><dt>Areas</dt><dd>Toronto, North York, Vaughan</dd></div>
+        <div><dt>I help with</dt><dd>Buying, selling, first homes, downsizing</dd></div>
+        <div><dt>Brokerage</dt><dd>Sample Realty Brokerage</dd></div>
+      </dl>
+      <p class="tiny">Sample bio. The live page uses the agent's own words, photo and details.</p>
+    </div>
+  </div>
+  <div class="wrap proof">
+    <h3>What clients say</h3>
+    <div class="slots" id="quotes"></div>
+    <h3>Recent sales</h3>
+    <div class="slots sales" id="sales"></div>
+  </div>
+</section>
+
+<section class="talk">
+  <div class="wrap talk-row">
+    <div class="talk-copy">
+      <h2>Prefer to <em>just talk?</em></h2>
+      <p class="sub">Book a free 15-minute call at a time that works for you, and bring your questions.</p>
+      <button type="button" class="go" id="book">Book a 15-minute call</button>
+      <p class="note" id="book-note" hidden>In the live page, this opens Maya's calendar, and the booking goes straight into her CRM.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band faq">
+  <div class="wrap faq-grid">
+    <h2>Questions</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-name">Maya Reyes, Sales Representative<br>Sample Realty Brokerage, Toronto, Ontario</p>
+    <p>Not intended to solicit buyers or sellers already under contract. Reply STOP to any text to stop texts, or use the unsubscribe link in any email.</p>
+    <p class="by">Lead page by <a href="https://kgmstudio.ca">KGM Studio</a></p>
+  </div>
+</footer>
+
+<div class="bar" id="bar" hidden>
+  <button type="button" class="go" id="bar-go">Get the free guide</button>
+</div>
+
+<dialog id="about" aria-labelledby="about-h">
+  <form method="dialog" class="about-close"><button aria-label="Close">Close</button></form>
+  <h2 id="about-h">About this sample page</h2>
+  <p>This is a sample of the lead page I build for agents, shown here in three designs. Maya Reyes, her phone number, brokerage, bio and reviews are placeholders, and the photos are AI-generated. Nothing you type in the form is sent anywhere.</p>
+  <h3>In the live version</h3>
+  <ul>
+    <li>The page has your name, photo, brokerage, colours and your real Google reviews, with photos of your own listings and your area.</li>
+    <li>When someone fills in the form, they get your guide by text and email right away, and they're added to your CRM as a buyer or seller lead.</li>
+    <li>Follow-up runs on its own: a check-in on day 2, a local market email on day 7, then short updates every few weeks for up to a year.</li>
+    <li>When they reply, the automatic messages stop and you get an alert to call them.</li>
+    <li>Facebook and Instagram ads send local people to the page, and you can see how many leads each ad brings in.</li>
+  </ul>
+  <h3>See the sample guides</h3>
+  <p class="about-links"><a href="guide.html?g=sell&amp;t=evening">Seller's Guide</a> <a href="guide.html?g=buy&amp;t=evening">Buyer's Guide</a></p>
+  <p class="tiny">Made by KGM Studio, Toronto. <a href="https://kgmstudio.ca">kgmstudio.ca</a></p>
+</dialog>
+
+<script src="guides.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

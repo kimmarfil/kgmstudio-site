@@ -1,0 +1,20 @@
+/* The guide page follows the design the visitor came from (?t=editorial or ?t=evening). */
+body.t-editorial{--forest:#2A241F;--forest-d:#4D4B37;--moss:#E7DFD4;--sage:#D8CCBC;--ink:#2A241F;--stone:#6F6256;--mist:#F3EEE7;--line:#DDD3C6;--white:#FBF8F3;--r:0px;--r-sm:0px;
+  --display:'Bodoni Moda',Didot,'Times New Roman',serif;--sans:'Jost',system-ui,sans-serif}
+.t-editorial h1,.t-editorial h2,.t-editorial h3{font-weight:500;letter-spacing:-.01em}
+.t-editorial .g-cover-photo{border-radius:999px 999px 0 0}
+.t-editorial .g-wrap p,.t-editorial .g-wrap li{color:#3A322B}
+.t-editorial .ch-n{font:italic 400 17px var(--display)!important}
+
+body.t-evening{--forest:#1C1E18;--forest-d:#12130F;--moss:#F3EDE3;--sage:#CBAA7C;--ink:#1A1814;--stone:#6B6458;--mist:#F3EDE3;--line:#E2D9CB;--white:#FAF6EF;--r:16px;
+  --display:'Cormorant Garamond',Garamond,'Times New Roman',serif;--sans:'Manrope',system-ui,sans-serif}
+.t-evening h1,.t-evening h2,.t-evening h3{font-weight:500;letter-spacing:-.01em}
+.t-evening .top{background:#12130F;border-color:rgba(243,237,227,.14)}
+.t-evening .top .who b,.t-evening .other{color:#F3EDE3}
+.t-evening .top .who small{color:#ADA697}
+.t-evening .top .mono{background:#CBAA7C;color:#1A1814}
+.t-evening .top button.call{background:#CBAA7C;border-color:#CBAA7C;color:#1A1814}
+.t-evening .g-area,.t-evening .ch-n,.t-evening .g-toc li::before,.t-evening .box li::marker{color:#9C7B50!important}
+.t-evening .g-wrap p,.t-evening .g-wrap li{color:#2E2A24}
+.t-evening .sign .mono{background:#CBAA7C;color:#1A1814}
+.t-editorial .g-cover-photo img,.t-evening .g-band img{object-position:70% 50%}

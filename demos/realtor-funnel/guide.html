@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your GTA home guide | Sample</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Instrument+Sans:ital,wght@0,400..600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="guide-themes.css">
+<link rel="stylesheet" href="shared.css">
+<script>
+  // Match the design the visitor came from: fonts load before the page paints.
+  (function () {
+    var t = new URLSearchParams(location.search).get('t');
+    var F = { editorial: 'Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Jost:wght@400;500;600', evening: 'Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600' };
+    if (F[t]) document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=' + F[t] + '&display=swap">');
+  })();
+</script>
+</head>
+<body class="guide">
+
+<div class="demo"><p>Sample guide by KGM Studio, written for this demo, with AI-generated photos. The real guide is written with the agent and also sent as a PDF. <a class="demo-link back" href="index.html">Back to the sample page</a></p></div>
+
+<header class="top">
+  <div class="wrap row">
+    <a class="brand back" href="index.html" aria-label="Maya Reyes, back to the sample page">
+      <span class="mono" aria-hidden="true">MR</span>
+      <span class="who"><b>Maya Reyes</b><small>Sales Representative, Sample Realty Brokerage</small></span>
+    </a>
+    <div class="tools">
+      <a class="other" id="other" href="guide.html?g=buy">Buyer's Guide</a>
+      <button type="button" class="call" id="print">Save as PDF</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="g-cover">
+    <div class="g-cover-in">
+      <div class="g-cover-text">
+        <p class="g-area">Greater Toronto Area, 2027 edition</p>
+        <h1 id="t">The GTA Seller's Guide</h1>
+        <p class="g-by">Prepared by Maya Reyes, Sales Representative<br>Sample Realty Brokerage</p>
+      </div>
+      <figure class="g-cover-photo"><img id="cover-img" src="img/living.webp" alt="" width="1300" height="1733"></figure>
+    </div>
+  </section>
+
+  <div class="g-wrap">
+    <section class="g-intro">
+      <p class="g-lead" id="intro"></p>
+      <nav aria-label="Contents" class="g-toc">
+        <h2>Contents</h2>
+        <ol id="toc"></ol>
+      </nav>
+    </section>
+
+    <div id="chapters"></div>
+
+    <figure class="g-band"><img id="band-img" src="img/home.webp" alt="" width="1800" height="1013" loading="lazy"></figure>
+
+    <section class="g-close">
+      <h2>Your next step</h2>
+      <p id="close"></p>
+      <div class="sign">
+        <span class="mono" aria-hidden="true">MR</span>
+        <p><b>Maya Reyes</b><br>Sales Representative, Sample Realty Brokerage<br><a href="tel:+14165550142">416-555-0142</a></p>
+      </div>
+    </section>
+
+    <section class="g-fine">
+      <h2>About this guide</h2>
+      <p>Sample content written by KGM Studio for a demo page. It is general information about buying and selling a home in Ontario, checked in December 2026. It is not legal, tax, mortgage or financial advice. Rules and amounts change, so confirm the details with a real estate lawyer, lender or accountant before you act.</p>
+      <p>Where the numbers come from:</p>
+      <ul id="sources"></ul>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-name">Maya Reyes, Sales Representative<br>Sample Realty Brokerage, Toronto, Ontario</p>
+    <p class="by">Guide design by <a href="https://kgmstudio.ca">KGM Studio</a></p>
+  </div>
+</footer>
+
+<script src="guides.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const k = new URLSearchParams(location.search).get('g') === 'buy' ? 'buy' : 'sell';
+  const g = window.GUIDES[k];
+  const other = k === 'buy' ? 'sell' : 'buy';
+
+  const SOURCES = {
+    sell: [
+      ['RECO: competing offers and what buyers are told', 'https://reco.on.ca/consumers/information-for-buyers/competing-offers'],
+      ['Canada Revenue Agency: selling your principal residence', 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/principal-residence-other-real-estate.html'],
+    ],
+    buy: [
+      ['Financial Consumer Agency of Canada: down payments', 'https://www.canada.ca/en/financial-consumer-agency/services/mortgages/down-payment.html'],
+      ['Canada Revenue Agency: First Home Savings Account', 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html'],
+      ["Canada Revenue Agency: Home Buyers' Plan", 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html'],
+      ['Ontario: land transfer tax refunds for first-time buyers', 'https://www.ontario.ca/document/land-transfer-tax/land-transfer-tax-refunds-first-time-homebuyers'],
+      ['City of Toronto: municipal land transfer tax rebates', 'https://www.toronto.ca/services-payments/property-taxes-utilities/land-transfer-2/municipal-land-transfer-tax-mltt-rebate-opportunities/'],
+      ['RECO: competing offers and what buyers are told', 'https://reco.on.ca/consumers/information-for-buyers/competing-offers'],
+    ],
+  };
+
+  document.title = g.title + ' | Sample';
+  $('t').textContent = g.title;
+  $('intro').textContent = g.intro;
+  $('close').textContent = g.close;
+  // Each design has its own photos and page; links keep the design and the guide.
+  const T = { editorial: 'editorial', evening: 'evening' }[new URLSearchParams(location.search).get('t')] || '';
+  if (T) document.body.classList.add('t-' + T);
+  const PICS = {
+    '': { sell: ['living', 'home'], buy: ['kitchen', 'buyers'] },
+    editorial: { sell: ['ed-living-m', 'ed-couple'], buy: ['ed-couple-m', 'ed-living'] },
+    evening: { sell: ['ev-living', 'ev-home'], buy: ['ev-living', 'ev-couple'] },
+  }[T][k];
+  $('cover-img').src = 'img/' + PICS[0] + '.webp';
+  $('band-img').src = 'img/' + PICS[1] + '.webp';
+  for (const a of document.querySelectorAll('.back')) a.href = (T ? T + '.html' : 'index.html') + (k === 'buy' ? '?m=buy' : '');
+  $('other').href = 'guide.html?g=' + other + (T ? '&t=' + T : '');
+  $('other').textContent = window.GUIDES[other].short;
+  $('toc').innerHTML = g.chapters.map((c, i) => `<li><a href="#ch${i + 1}">${esc(c.t)}</a></li>`).join('');
+
+  $('chapters').innerHTML = g.chapters.map((c, i) => {
+    let h = `<section class="ch" id="ch${i + 1}"><p class="ch-n">Chapter ${i + 1}</p><h2>${esc(c.t)}</h2>`;
+    h += c.p.map(p => `<p>${esc(p)}</p>`).join('');
+    if (c.list) {
+      const tag = c.list.ordered ? 'ol' : 'ul';
+      h += `<aside class="box"><h3>${esc(c.list.h)}</h3><${tag}>${c.list.items.map(x => `<li>${esc(x)}</li>`).join('')}</${tag}></aside>`;
+    }
+    if (c.table) {
+      h += `<aside class="box"><h3>${esc(c.table.h)}</h3><table>${c.table.rows.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table></aside>`;
+    }
+    if (c.after) h += `<p>${esc(c.after)}</p>`;
+    return h + '</section>';
+  }).join('');
+
+  $('sources').innerHTML = SOURCES[k].map(([n, u]) => `<li><a href="${u}" rel="noopener" target="_blank">${esc(n)}</a></li>`).join('');
+  $('print').addEventListener('click', () => window.print());
+}
+</script>
+</body>
+</html>
