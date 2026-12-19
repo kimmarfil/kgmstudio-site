@@ -88,8 +88,8 @@
 .cs-next { position: relative; display: grid; place-items: center; margin: clamp(80px, 9vw, 160px) calc(-1 * var(--pad)) 0; padding: clamp(60px, 7vw, 120px) 0; overflow: hidden; text-decoration: none; color: var(--cream); }
 .cs-next .marq { position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: flex; width: max-content; animation: cs-drift 26s linear infinite; pointer-events: none; }
 .cs-next .marq span { font-weight: 300; font-size: clamp(80px, 12vw, 220px); letter-spacing: -.05em; white-space: nowrap; padding-right: .5em; line-height: 1; }
-.cs-next figure { position: relative; z-index: 1; margin: 0; width: clamp(240px, 30vw, 520px); }
-.cs-next img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--tile-r); transition: transform 1s var(--out); }
+.cs-next figure { position: relative; z-index: 1; margin: 0; width: clamp(300px, 46vw, 820px); }   /* the next case's own hero frame, at its 16:9 shape (2026-12-19) */
+.cs-next img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--tile-r); transition: transform 1s var(--out); }
 .cs-next:hover img { transform: scale(1.03); }
 .cs-next figcaption { margin-top: 12px; font-size: 13px; display: flex; justify-content: space-between; }
 .cs-next figcaption span { color: var(--ash); }
