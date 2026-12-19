@@ -1,16 +1,27 @@
 /* Shared by all three templates: sample banner, template switcher, and the iPhone. */
 
 /* Sample banner and template switcher */
-.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 22px;background:#111214;color:rgba(255,255,255,.8);font:13.5px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;padding:8px 16px}
+.demo{background:#111214;color:rgba(255,255,255,.78);font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;padding:18px 20px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
 .demo p{margin:0}
+.demo-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.demo-title{color:#fff;font-weight:700;font-size:17px;letter-spacing:-.005em}
+.demo-sub{color:rgba(255,255,255,.7);margin-top:2px!important}
+.demo-note{max-width:1240px;margin:12px auto 0!important;font-size:12.5px;color:rgba(255,255,255,.55);text-align:left}
 .demo-link{background:none;border:0;padding:0;font:inherit;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-left:4px}
-.tpl{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
-.tpl span{padding:0 8px 0 10px;color:rgba(255,255,255,.6)}
-.tpl a{color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:5px 12px;transition:background .2s}
-.tpl a:hover{background:rgba(255,255,255,.12)}
-.tpl a[aria-current=page]{background:#fff;color:#111214}
+.tpl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tpl a{display:flex;align-items:center;gap:10px;min-width:168px;color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px 10px 10px;transition:border-color .2s,background .2s}
+.tpl a:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.05)}
+.tpl a[aria-current=page]{background:#fff;border-color:#fff;color:#111214}
 .tpl a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media(max-width:600px){.demo{font-size:12.5px;padding:8px 12px}.tpl span{display:none}.tpl a{padding:5px 11px}}
+.tpl span{display:flex;flex-direction:column;line-height:1.2}
+.tpl b{font-size:15px;font-weight:700}
+.tpl small{font-size:12px;opacity:.7;margin-top:2px}
+.sw{flex:none;width:34px;height:34px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.tpl a[aria-current=page] .sw{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sw-modern{background:linear-gradient(135deg,#fff 50%,#173A30 50%)}
+.sw-editorial{background:linear-gradient(135deg,#F3EEE7 50%,#2A241F 50%)}
+.sw-evening{background:linear-gradient(135deg,#12130F 50%,#CBAA7C 50%)}
+@media(max-width:760px){.demo{padding:14px 12px 10px}.demo-in{flex-direction:column;align-items:stretch;gap:10px}.demo-head{text-align:center}.demo-title{font-size:16px}.tpl{gap:6px}.tpl a{min-width:0;flex-direction:column;gap:6px;padding:9px 4px;text-align:center}.tpl span{align-items:center}.tpl small{display:none}.sw{width:26px;height:26px;border-radius:6px}.demo-note{text-align:center;font-size:12px;margin-top:10px!important}}
 
 /* iPhone 16 Pro with the Messages app. Screen units: 1u = 1 point of a 393-point screen. */
 .iphone{--fw:330px;--bez:calc(var(--fw) * .03);position:relative;width:var(--fw);max-width:100%;flex:none;justify-self:center;padding:var(--bez);border-radius:calc(var(--fw) * .165);background:#050506;
@@ -67,3 +78,20 @@
 .ip-home{position:absolute;left:50%;bottom:calc(var(--u) * 8);width:calc(var(--u) * 139);height:calc(var(--u) * 5);margin-left:calc(var(--u) * -69.5);border-radius:99px;background:#000}
 
 @media(max-width:600px){.iphone{--fw:300px}}
+
+/* Buying or selling: two large, labelled choices, so nobody misses that there are two guides. */
+.pick{margin-bottom:26px;max-width:480px}
+.pick-q{margin:0 0 10px;font:600 14.5px/1.4 var(--pk-font,inherit);color:var(--pk-q,inherit)}
+.pick .switch{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;width:100%}
+.pick .switch button{position:relative;display:flex!important;align-items:center;gap:12px;text-align:left;width:100%;padding:14px 16px!important;margin:0;border:1.5px solid var(--pk-line)!important;border-radius:var(--pk-r,14px)!important;background:var(--pk-bg)!important;color:var(--pk-ink)!important;box-shadow:none!important;cursor:pointer;font:inherit;transition:border-color .2s,background .2s,color .2s,transform .15s}
+.pick .switch button:hover{border-color:var(--pk-on)!important}
+.pick .switch button:active{transform:scale(.98)}
+.pick .switch svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.pick .switch span{display:flex;flex-direction:column;min-width:0}
+.pick .switch b{font:700 16px/1.2 var(--pk-font,inherit);white-space:nowrap}
+.pick .switch small{font:500 13px/1.3 var(--pk-font,inherit);opacity:.72;margin-top:2px;white-space:nowrap}
+.pick .switch button::after{content:"";position:absolute;top:9px;right:9px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--pk-line);background:transparent}
+.pick .switch button[aria-selected=true]{background:var(--pk-on)!important;border-color:var(--pk-on)!important;color:var(--pk-on-ink)!important}
+.pick .switch button[aria-selected=true]::after{border-color:var(--pk-on-ink);background:var(--pk-on-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+@media(max-width:380px){.pick .switch button{gap:9px;padding:12px!important}.pick .switch svg{width:22px;height:22px}.pick .switch b{font-size:15px}}
+.demo>p:only-child{text-align:center;max-width:1240px;margin:0 auto}

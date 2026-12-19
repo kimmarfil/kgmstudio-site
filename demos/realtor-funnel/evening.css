@@ -205,3 +205,6 @@ dialog p{font-size:15px}
   .slots{grid-template-columns:1fr}
   .slot{min-height:0}
 }
+
+/* Picker colours */
+.pick{--pk-bg:rgba(243,237,227,.06);--pk-ink:var(--cream);--pk-line:rgba(243,237,227,.28);--pk-on:var(--sand);--pk-on-ink:var(--ink);--pk-q:var(--cream);--pk-font:var(--sans)}

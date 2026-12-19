@@ -69,10 +69,10 @@ body[data-mode=buy] .addr{display:none}
 
 /* Arched photo, swaps with the tabs */
 .media{position:relative}
-.arch{position:relative;aspect-ratio:4/5.3;border-radius:999px 999px 0 0;overflow:hidden;background:var(--greige)}
+.arch{position:relative;aspect-ratio:1/1.08;border-radius:999px 999px 0 0;overflow:hidden;background:var(--greige)}
 .arch img,.book-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease}
-.arch .m-sell{object-position:66% 50%}
-.arch .m-buy{object-position:72% 50%}
+.arch .m-sell{object-position:74% 60%}
+.arch .m-buy{object-position:84% 55%}
 body[data-mode=sell] .m-buy,body[data-mode=buy] .m-sell{opacity:0}
 .caption{margin:16px 0 0;font:italic 400 17px/1.4 var(--serif);color:var(--taupe);max-width:36ch}
 
@@ -126,8 +126,8 @@ body[data-mode=sell] .m-buy,body[data-mode=buy] .m-sell{opacity:0}
 .sales .slot{min-height:110px}
 
 /* Talk band: the photo's calm left side holds the words */
-.talk{position:relative;background:url(img/ed-couple.webp) 70% 50%/cover var(--greige);padding:clamp(88px,12vw,168px) 0}
-body[data-mode=buy] .talk{background-image:url(img/ed-living.webp)}
+.talk{position:relative;background:url(img/ed-couple.webp) 80% 62%/cover var(--greige);padding:clamp(88px,12vw,168px) 0}
+body[data-mode=buy] .talk{background-image:url(img/ed-living.webp);background-position:70% 72%}
 .talk::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(243,238,231,.92) 25%,rgba(243,238,231,.55) 52%,rgba(243,238,231,0) 72%)}
 .talk-row{position:relative}
 .talk-copy{max-width:440px}
@@ -192,3 +192,8 @@ dialog p{font-size:15.5px}
   .slot{min-height:0}
   .book-title{font-size:28px}
 }
+
+/* Picker colours */
+.pick{--pk-bg:var(--cream);--pk-ink:var(--ink);--pk-line:var(--sand);--pk-on:var(--ink);--pk-on-ink:var(--cream);--pk-q:var(--ink);--pk-font:var(--sans);--pk-r:0}
+.book-photo .m-sell{object-position:74% 60%}
+.book-photo .m-buy{object-position:86% 55%}
