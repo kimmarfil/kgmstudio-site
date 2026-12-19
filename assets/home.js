@@ -14,7 +14,7 @@ const WORK = [
   { id:'tummy', sb:'#FFF3EB', sbInk:'#0B1215', tint:'#D98BA3', name:'Tummytape', kind:'Store', line:'A calmer, clearer online store for a pregnancy support brand.', tags:'Ecommerce · Redesign', url:'mytummytape.com', d:W+'tummy-tape-desktop.jpg', m:W+'tummy-tape-mobile.jpg', href:'work/tummy-tape.html' },
   { id:'kgm', sb:'#0B0B0B', sbInk:'#fff', tint:'#9C7A5C', name:'KG Marfil', kind:'Website', line:'A wedding photography site with private client galleries and couple-built wedding websites.', tags:'Website · Client portal', url:'kimmarfil.ca', d:W+'kg-marfil-desktop.jpg', m:W+'kg-marfil-mobile.jpg', href:'work/kg-marfil-photography.html' },
 ];
-const HOME = { name:['Launch something', '<em>brilliant.</em>'], line:'A Toronto digital studio. One team for the whole job: websites, stores, apps and brand, from the first sketch to launch day and the improvements after it.' };
+const HOME = { name:['Launch something', '<em>brilliant.</em>'], line:'We’re a digital studio in Toronto. We design and build websites, online stores, apps and brands, and we keep working on them after launch.' };
 
 const $ = (id) => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
