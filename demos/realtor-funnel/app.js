@@ -16,6 +16,7 @@
         ['Every few weeks', 'Email', 'Market updates', 'Short, useful updates for up to a year. Unsubscribe anytime.'],
         ['When you reply', 'Maya', 'You talk to Maya', 'The automatic messages stop, and Maya gets an alert to call you.'],
       ],
+      reply: 'It did, thanks! What would a place like ours sell for?',
     },
     buy: {
       h: 'Find the right home, without the guesswork.',
@@ -27,6 +28,7 @@
         ['Every few weeks', 'Email', 'Market updates', 'Short, useful updates for up to a year. Unsubscribe anytime.'],
         ['When you reply', 'Maya', 'You talk to Maya', 'The automatic messages stop, and Maya gets an alert to call you.'],
       ],
+      reply: 'Yes please, North York or Vaughan.',
     },
   };
 
@@ -49,7 +51,6 @@
     $('inside-h').textContent = "What's inside the " + g.short;
     $('dl').href = 'guide.html?g=' + mode;
     for (const k of ['sell', 'buy']) $('tab-' + k).setAttribute('aria-selected', String(k === mode));
-    $('toc').innerHTML = g.chapters.map(c => `<li>${esc(c.t)}</li>`).join('');
     $('chapters').innerHTML = g.chapters.map(c => `<li>${esc(c.t)}</li>`).join('');
     const n = esc(name || 'Sarah');
     $('steps').innerHTML = m.steps.map(([when, ch, what, msg], i) =>
@@ -57,11 +58,16 @@
       `<div class="t-when">${when}</div>` +
       `<div class="t-body"><div class="t-what">${what} <span class="t-ch">${ch}</span></div>` +
       `<p class="t-msg${ch === 'Email' ? ' mail' : ''}">${esc(msg).replace(/\{n\}/g, n)}</p></div></li>`).join('');
+    // The phone shows the two texts and a reply.
+    const texts = m.steps.filter(s => s[1].includes('Text'));
+    $('sms').innerHTML = texts.map(([when, , , msg], i) =>
+      `<span class="sms-day">${i ? '2 days later' : 'Today, 7:42 PM'}</span><p class="bub in">${esc(msg).replace(/\{n\}/g, n)}</p>`).join('') +
+      `<p class="bub out">${esc(m.reply)}</p>`;
     if (!first) {
       const c = $('cover');
-      c.classList.remove('flip');
+      c.classList.remove('pop');
       void c.offsetWidth;
-      c.classList.add('flip');
+      c.classList.add('pop');
     }
     first = false;
   }

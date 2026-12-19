@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your GTA home guide | Sample</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#14302A">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Instrument+Sans:ital,wght@0,400..600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="guide.css">
 </head>
 <body class="guide">
 
-<div class="demo">Sample guide by KGM Studio, written for this demo. The real guide is written with the agent and also sent as a PDF. <a class="demo-link" href="index.html">Back to the sample page</a></div>
+<div class="demo">Sample guide by KGM Studio, written for this demo, with AI-generated photos. The real guide is written with the agent and also sent as a PDF. <a class="demo-link" href="index.html">Back to the sample page</a></div>
 
 <header class="top">
   <div class="wrap row">
@@ -32,17 +32,12 @@
 <main>
   <section class="g-cover">
     <div class="g-cover-in">
-      <svg viewBox="0 0 200 160" class="g-sketch" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-        <path d="M8 150H192"/><path d="M48 150V72L100 30L152 72V150"/><path d="M40 78L100 24L160 78"/>
-        <path d="M128 50V34H138V59"/><rect x="90" y="50" width="20" height="14"/><path d="M100 50V64"/>
-        <rect x="58" y="80" width="30" height="18"/><rect x="112" y="80" width="30" height="18"/>
-        <path d="M56 150V108H92V150M68 108V150M80 108V150M54 108H94"/><path d="M104 106H148L144 100H108Z"/>
-        <rect x="114" y="112" width="22" height="38"/><circle cx="132" cy="132" r="1.2"/>
-        <path d="M175 150V128"/><circle cx="175" cy="114" r="15"/>
-      </svg>
-      <p class="g-area">Greater Toronto Area, 2027 edition</p>
-      <h1 id="t">The GTA Seller's Guide</h1>
-      <p class="g-by">Prepared by Maya Reyes, Sales Representative<br>Sample Realty Brokerage</p>
+      <div class="g-cover-text">
+        <p class="g-area">Greater Toronto Area, 2027 edition</p>
+        <h1 id="t">The GTA Seller's Guide</h1>
+        <p class="g-by">Prepared by Maya Reyes, Sales Representative<br>Sample Realty Brokerage</p>
+      </div>
+      <figure class="g-cover-photo"><img id="cover-img" src="img/living.webp" alt="" width="1300" height="1733"></figure>
     </div>
   </section>
 
@@ -56,6 +51,8 @@
     </section>
 
     <div id="chapters"></div>
+
+    <figure class="g-band"><img id="band-img" src="img/home.webp" alt="" width="1800" height="1013" loading="lazy"></figure>
 
     <section class="g-close">
       <h2>Your next step</h2>
@@ -110,6 +107,8 @@
   $('t').textContent = g.title;
   $('intro').textContent = g.intro;
   $('close').textContent = g.close;
+  $('cover-img').src = k === 'buy' ? 'img/kitchen.webp' : 'img/living.webp';
+  $('band-img').src = k === 'buy' ? 'img/buyers.webp' : 'img/home.webp';
   $('other').href = 'guide.html?g=' + other;
   $('other').textContent = window.GUIDES[other].short;
   $('toc').innerHTML = g.chapters.map((c, i) => `<li><a href="#ch${i + 1}">${esc(c.t)}</a></li>`).join('');
