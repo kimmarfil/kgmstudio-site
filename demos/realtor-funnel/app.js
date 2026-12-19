@@ -14,8 +14,8 @@
       h: 'Before you list, know your numbers.',
       lede: "My free Seller's Guide covers how to price your home, the five fixes that actually pay you back before you list, and how offers work in Toronto.",
       steps: [
-        ['Right away', 'Text and email', 'Your guide arrives', "Hi {n}, it's Maya. Here's your Seller's Guide. Want me to put together a free price estimate for your place too?"],
-        ['Day 2', 'Text', 'A quick check-in', "Hi {n}, Maya here. If you only read one part of the guide, make it chapter 3: the five fixes that pay off before you list."],
+        ['Right away', 'Text and email', 'Your guide arrives', "Hi {n}, it's Jane. Here's your Seller's Guide. Want me to put together a free price estimate for your place too?"],
+        ['Day 2', 'Text', 'A quick check-in', "Hi {n}, Jane here. If you only read one part of the guide, make it chapter 3: the five fixes that pay off before you list."],
         ['Day 7', 'Email', 'Your local numbers', 'What homes like yours sold for nearby this month.'],
         ['Every few weeks', 'Email', 'Market updates', 'A short note on the local market every few weeks, for up to a year. Unsubscribe anytime.'],
         ['When you reply', 'Call', 'We talk', 'The automatic messages stop, and I get an alert to call you.'],
@@ -26,8 +26,8 @@
       h: 'Before you buy, know your numbers.',
       lede: "My free Buyer's Guide covers what you can really afford, the closing costs nobody mentions until the end, and how offers work in Toronto.",
       steps: [
-        ['Right away', 'Text and email', 'Your guide arrives', "Hi {n}, it's Maya. Here's your Buyer's Guide. Which areas are you looking in?"],
-        ['Day 2', 'Text', 'A quick check-in', "Hi {n}, Maya here. Chapter 3 covers closing costs, including the first-time buyer refunds. Want me to send you new listings in your price range?"],
+        ['Right away', 'Text and email', 'Your guide arrives', "Hi {n}, it's Jane. Here's your Buyer's Guide. Which areas are you looking in?"],
+        ['Day 2', 'Text', 'A quick check-in', "Hi {n}, Jane here. Chapter 3 covers closing costs, including the first-time buyer refunds. Want me to send you new listings in your price range?"],
         ['Day 7', 'Email', 'New listings', 'Homes that just listed in the areas you picked.'],
         ['Every few weeks', 'Email', 'Market updates', 'A short note on the local market every few weeks, for up to a year. Unsubscribe anytime.'],
         ['When you reply', 'Call', 'We talk', 'The automatic messages stop, and I get an alert to call you.'],
@@ -63,7 +63,7 @@
     return `<span class="ip-key k1"></span><span class="ip-key k2"></span><span class="ip-key k3"></span><span class="ip-key k4"></span>
     <div class="ip-screen">
       <div class="ip-status"><span class="ip-clock">10:21</span><span class="ip-island"></span><span class="ip-icons">${IC.signal}${IC.wifi}${IC.batt}</span></div>
-      <div class="ip-head"><span class="ip-back">${IC.back}</span><span class="ip-video">${IC.video}</span><span class="ip-avatar">MR</span><span class="ip-name">Maya Reyes<i>&rsaquo;</i></span></div>
+      <div class="ip-head"><span class="ip-back">${IC.back}</span><span class="ip-video">${IC.video}</span><span class="ip-avatar">JD</span><span class="ip-name">Jane Doe<i>&rsaquo;</i></span></div>
       <div class="ip-thread"><p class="ip-kind">iMessage</p>${bubbles}<p class="ip-b out">${esc(reply)}</p><p class="ip-delivered">Delivered</p></div>
       <div class="ip-bar"><span class="ip-plus">${IC.plus}</span><span class="ip-field">iMessage<span class="ip-mic">${IC.mic}</span></span></div>
       <span class="ip-home"></span>
