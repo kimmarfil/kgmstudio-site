@@ -3,6 +3,13 @@
 .t-kpaper { background: #F7F6F3; color: #111; } .t-kink { background: #1A1A1A; color: #F4F2EE; } .t-kstone { background: #D9D5CE; color: #111; }
 .kg .kg-lbl { position: absolute; left: clamp(16px, 2vw, 28px); top: clamp(14px, 1.8vw, 24px); font: 600 11px/1.3 var(--sans, system-ui), sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: .6; z-index: 3; }
 
+/* the mark, drawn (kgm-mark.js): the still image sizes the tile, the drawing lies over it. Phones crop the empty sides. */
+.cs-wide .cs-tile.kg-mark { padding: 0; min-height: 0; }
+.kg-mark img { display: block; width: 100%; height: auto; }
+.kg-mark.film img { visibility: hidden; }
+.kg-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (max-width: 860px) { .kg-mark img { aspect-ratio: 5 / 4; object-fit: cover; } .kg-mark.film img { aspect-ratio: 4 / 5; } }
+
 /* contact sheet: six frames on a film sheet; a grease pencil rings the pick, then the loupe settles on it */
 .kg-sheet { position: absolute; inset: clamp(48px, 6vw, 70px) clamp(18px, 3vw, 40px) clamp(22px, 3vw, 40px); display: grid; place-items: center; }
 .kg-sheet .film { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1.4cqw, 10px); width: min(100%, 400px); padding: clamp(12px, 2cqw, 18px) clamp(18px, 3cqw, 24px); background-color: #0B0B0B;
