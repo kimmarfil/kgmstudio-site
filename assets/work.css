@@ -45,3 +45,5 @@
 }
 @font-face { font-family: Lilita; src: url(coot-lilita.woff2) format('woff2'); font-display: swap; }
 @media (prefers-reduced-motion: reduce) { .wk-list .pic, .wk-list .pic .bg, .wk-list .go { transition: none; } }
+
+.wk-list .line { text-wrap: pretty; }
