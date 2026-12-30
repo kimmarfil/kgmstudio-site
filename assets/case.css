@@ -67,7 +67,7 @@
 /* every screen: a row that runs past both edges and drifts */
 .cs-strip { margin: clamp(80px, 8vw, 140px) calc(-1 * var(--pad)) 0; overflow: hidden; }
 .cs-strip .row { display: flex; gap: clamp(14px, 1.6vw, 26px); width: max-content; padding: 10px 0 30px; animation: cs-drift 60s linear infinite; }
-.cs-strip .iphone { --w: clamp(170px, 15vw, 260px); flex: none; }
+.cs-strip .iphone { --w: clamp(170px, 15vw, 260px); flex: none; padding: 0 3px; }   /* not a percentage: that counts from the whole row's width and shrank each phone to half */
 .cs-strip .browser { width: clamp(420px, 38vw, 640px); flex: none; }
 .cs-strip:hover .row { animation-play-state: paused; }
 @keyframes cs-drift { to { transform: translateX(-50%); } }
@@ -137,3 +137,5 @@
 /* thinner bezels than the v1 frame: closer to a real iPhone 15/16 (glass edge about 2.5% of the width) */
 .cs .iphone-body { padding: 2.6cqw; border-radius: 15.2cqw; }
 .cs .iphone-screen { border-radius: 12.6cqw; }
+/* a dark app: the status bar and home line turn light, on the app's own night colour (tone="dark") */
+.iphone.night .iphone-screen { background: #0E1424; } .iphone.night .iphone-sb { color: #fff; } .iphone.night .iphone-hi { background: rgba(255, 255, 255, .9); }
