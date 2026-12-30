@@ -1,0 +1,30 @@
+/* NRS ONE on its case study: the client's yellow and black. */
+.t-nyellow { background: #FFF100; color: #111; } .t-ncoal { background: #24262A; color: #EDEDED; }
+
+/* the logo being drawn */
+.cs-wide .cs-tile.n1-mark { padding: 0; min-height: 0; background: #0B0B0C; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); overflow: hidden; }
+.n1-mark img { display: block; width: 100%; height: auto; }
+.n1-mark.film img { visibility: hidden; }
+.n1-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.n1-mark text { font: 500 44px/1 var(--sans, system-ui), sans-serif; }
+@media (max-width: 860px) {
+  .n1-mark img { aspect-ratio: 5 / 4; object-fit: contain; }
+  .n1-mark text { font-size: 62px; } .n1-mark .bars text { display: none; }
+}
+
+/* a picture that fills its tile */
+.cs-pair .cs-tile.n1-fill { padding: 0; background: #000; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); overflow: hidden; }
+@media (max-width: 860px) { .cs-pair .cs-tile.n1-fill { min-height: 0; aspect-ratio: 4 / 3; } }
+.n1-fill img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* the gallery: every picture whole, rows of one height */
+.n1-gal { display: grid; gap: clamp(8px, 1.1vw, 16px); padding: 0 var(--n1-pad, 0); }
+.n1-gal .r { display: flex; gap: inherit; }
+.n1-gal img { display: block; width: 100%; height: auto; }
+.n1-gal .r img { flex: var(--r) 1 0; min-width: 0; aspect-ratio: var(--r); object-fit: cover; }
+@media (max-width: 700px) {   /* two across, wide pictures the full width */
+  .n1-gal { grid-template-columns: 1fr 1fr; }
+  .n1-gal .r { display: contents; }
+  .n1-gal .full, .n1-gal .r:last-child img:last-child { grid-column: 1 / -1; }
+  .n1-gal .r:nth-child(2) img:last-child, .n1-gal .r:last-child img:first-child { aspect-ratio: .73; }
+}
