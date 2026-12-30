@@ -82,6 +82,9 @@ html.v2:has(.k-home) { overflow:hidden; height:100%; }
   #cs-tummy .d { left:64vw; top:21vh; }
   #cs-tummy .panel { left:64vw; top:36vh; }
   #cs-tummy .s { left:20.8vw; top:90vh; }
+  /* Little Beez: words and panel on the empty wall, so their products on the right stay visible */
+  #cs-beez .t { right:auto; left:17vw; top:15vh; text-align:left; }
+  #cs-beez .d { left:17.4vw; top:30vh; }
   .cs .go { position:absolute; inset:0; pointer-events:none; }
   .home { transition:opacity .35s var(--out); }
   body.viewing .home { opacity:0; }

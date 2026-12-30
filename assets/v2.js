@@ -122,7 +122,7 @@
   var EASE = 'cubic-bezier(.6,0,.3,1)';
   var homeA = document.querySelector('.vword'), ROOT = homeA ? new URL('.', homeA.href).href : location.origin + '/';
   // case studies whose page opens on a cover photo (the same file, so it's cached); the others open out of the strip
-  var COVERS = window.kgmCovers = { 'work/ascea.html': 'assets/v2/video/hero-ascea.jpg?v=3', 'work/ezblocks.html': 'assets/v2/video/hero-ez.jpg', 'work/cootastrophe.html': 'assets/v2/video/hero-coot.jpg', 'work/nucap.html': 'assets/v2/video/hero-nucap.jpg', 'work/nrs-brakes.html': 'assets/v2/video/hero-nrs.jpg?v=1', 'work/modulus.html': 'assets/v2/video/hero-modulus.jpg?v=1', 'work/tummy-tape.html': 'assets/v2/video/hero-tummy.jpg?v=2', 'work/kg-marfil-photography.html': 'assets/v2/video/hero-kgm.jpg?v=1', 'work/spidertech.html': 'assets/v2/video/hero-spider.jpg?v=2' };
+  var COVERS = window.kgmCovers = { 'work/ascea.html': 'assets/v2/video/hero-ascea.jpg?v=3', 'work/ezblocks.html': 'assets/v2/video/hero-ez.jpg', 'work/cootastrophe.html': 'assets/v2/video/hero-coot.jpg', 'work/nucap.html': 'assets/v2/video/hero-nucap.jpg', 'work/nrs-brakes.html': 'assets/v2/video/hero-nrs.jpg?v=1', 'work/modulus.html': 'assets/v2/video/hero-modulus.jpg?v=1', 'work/tummy-tape.html': 'assets/v2/video/hero-tummy.jpg?v=2', 'work/little-beez.html': 'assets/v2/video/hero-beez.jpg?v=1', 'work/kg-marfil-photography.html': 'assets/v2/video/hero-kgm.jpg?v=1', 'work/spidertech.html': 'assets/v2/video/hero-spider.jpg?v=2' };
   // covers whose subject sits off centre: how far (% of the photo's width) to slide them so the menu card frames it (as data-menu-shift on the page)
   var SHIFT = {}; SHIFT[new URL(COVERS['work/cootastrophe.html'], ROOT).href] = 11.5;
   var shiftPx = function (img, h) { var sh = SHIFT[img]; return sh ? Math.round(sh / 100 * h * 16 / 9) : 0; };   // the photo drawn h px tall
@@ -177,7 +177,7 @@
   // Logo: the home page's opening frame. A case study: its cover (or its scene from the home page).
   // Clicking then grows that same picture to the full screen, so the page opens out of the hover.
   var SCENE = { 'work/cootastrophe.html': 'coot', 'work/nucap.html': 'nucap', 'work/nrs-brakes.html': 'nrs', 'work/modulus.html': 'modulus',
-                'work/spidertech.html': 'spider', 'work/tummy-tape.html': 'tummy', 'work/kg-marfil-photography.html': 'kgm' };
+                'work/spidertech.html': 'spider', 'work/tummy-tape.html': 'tummy', 'work/little-beez.html': 'beez', 'work/kg-marfil-photography.html': 'kgm' };
   // the big links: our mark as a material (Metalab's menu); the All work pill: a wall of our clients' logos
   var PAGEPIC = { 'work/index.html': 'work', 'services.html': 'capabilities', 'studio.html': 'studio', 'contact.html': 'contact' };
   var peekFor = function (a) {

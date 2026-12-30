@@ -12,6 +12,7 @@ const WORK = [
   { id:'modulus', sb:'#F2F2F2', sbInk:'#0B1215', tint:'#3A6A94', name:'Modulus', kind:'Store', line:'An inquiry-first B2B catalogue for precision kinesiology tape.', tags:'B2B · UX/UI · Shopify', url:'modulustape.com', d:W+'modulus-desktop.jpg', m:W+'modulus-mobile.jpg', href:'work/modulus.html' },
   { id:'spider', sb:'#1F1F1F', sbInk:'#fff', tint:'#2F7A88', name:'SpiderTech', kind:'Store', line:'Clearer menus, quick filters and one page per tape, on an upgraded theme.', tags:'Ecommerce · Navigation', url:'spidertech.com', d:W+'spidertech-desktop.jpg', m:W+'spidertech-mobile.jpg', href:'work/spidertech.html' },
   { id:'tummy', sb:'#FFF3EB', sbInk:'#0B1215', tint:'#D98BA3', name:'Tummytape', kind:'Store', line:'A calmer, clearer online store for a pregnancy support brand.', tags:'Ecommerce · Redesign', url:'mytummytape.com', d:W+'tummy-tape-desktop.jpg', m:W+'tummy-tape-mobile.jpg', href:'work/tummy-tape.html' },
+  { id:'beez', sb:'#FBF1CF', sbInk:'#3B3128', tint:'#E7BE52', name:'Little Beez', kind:'Store', line:'A baby store made quick to shop for your own, and easy to gift.', tags:'Ecommerce · In progress', url:'littlebeez.co', d:A+'shots/lb-home.jpg', m:A+'shots/lb-ph-home.jpg', href:'work/little-beez.html' },
   { id:'kgm', sb:'#0B0B0B', sbInk:'#fff', tint:'#9C7A5C', name:'KG Marfil', kind:'Website', line:'A wedding photography site with private client galleries and couple-built wedding websites.', tags:'Website · Client portal', url:'kimmarfil.ca', d:W+'kg-marfil-desktop.jpg', m:W+'kg-marfil-mobile.jpg', href:'work/kg-marfil-photography.html' },
 ];
 const HOME = { name:['Launch something', '<em>brilliant.</em>'], line:'We’re a digital studio in Toronto. We design and build websites, online stores, apps and brands, and we keep working on them after launch.' };
@@ -59,14 +60,14 @@ const field = makeField($('field'));
 /* ---------- one full-screen layer per case study ---------- */
 // Scenes are real screens composited into photographs (make-thumbs.py). Until a scene exists, the
 // project's own screen stands in as both background and panel.
-const SCENES = ['ascea', 'coot', 'ez', 'nucap', 'nrs', 'modulus', 'spider', 'tummy', 'kgm'];
-const LAYOUT = { ascea:1, coot:3, ez:2, nucap:1, nrs:3, modulus:2, spider:3, tummy:3, kgm:2 };
+const SCENES = ['ascea', 'coot', 'ez', 'nucap', 'nrs', 'modulus', 'spider', 'tummy', 'beez', 'kgm'];
+const LAYOUT = { ascea:1, coot:3, ez:2, nucap:1, nrs:3, modulus:2, spider:3, tummy:3, beez:3, kgm:2 };
 // brand mood backgrounds (sharp, full-bleed, like Metalab's): the device photo stays in the panel only
-const BG = ['ascea', 'coot', 'ez', 'nucap', 'nrs', 'modulus', 'spider', 'tummy', 'kgm'];
-const SHADE = { ascea:.45, coot:.4, ez:.5, nucap:.55, nrs:.55, modulus:.45, spider:.5, tummy:.45, kgm:.5 };
+const BG = ['ascea', 'coot', 'ez', 'nucap', 'nrs', 'modulus', 'spider', 'tummy', 'beez', 'kgm'];
+const SHADE = { ascea:.45, coot:.4, ez:.5, nucap:.55, nrs:.55, modulus:.45, spider:.5, tummy:.45, beez:.45, kgm:.5 };
 // the case study's own cover photo (same address as its page's poster, so it's cached): the card shows it, grows with it and lands as it
 const COV = window.kgmCovers || {};
-const HERO = { ascea: COV['work/ascea.html'], ez: COV['work/ezblocks.html'], coot: COV['work/cootastrophe.html'], nucap: COV['work/nucap.html'], nrs: COV['work/nrs-brakes.html'], modulus: COV['work/modulus.html'], tummy: COV['work/tummy-tape.html'], kgm: COV['work/kg-marfil-photography.html'], spider: COV['work/spidertech.html'] };
+const HERO = { ascea: COV['work/ascea.html'], ez: COV['work/ezblocks.html'], coot: COV['work/cootastrophe.html'], nucap: COV['work/nucap.html'], nrs: COV['work/nrs-brakes.html'], modulus: COV['work/modulus.html'], tummy: COV['work/tummy-tape.html'], beez: COV['work/little-beez.html'], kgm: COV['work/kg-marfil-photography.html'], spider: COV['work/spidertech.html'] };
 WORK.forEach((p) => {
   const has = SCENES.includes(p.id), L = LAYOUT[p.id];
   const bg = BG.includes(p.id) ? `assets/v2/bg/${p.id}.jpg` : has ? `assets/v2/thumbs/${p.id}-bg.jpg` : p.d, panel = HERO[p.id] || (has ? `assets/v2/thumbs/${p.id}-panel.jpg` : (L === 1 ? p.m : p.d));
