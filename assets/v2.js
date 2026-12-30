@@ -183,7 +183,7 @@
   var peekFor = function (a) {
     if (a.classList.contains('vword')) return null;   // the logo shows the live home video (.vm-media), see below
     var k = new URL(a.href, location.href).href.split('#')[0].replace(ROOT, '');
-    if (PAGEPIC[k]) return new URL('assets/v2/menu/' + PAGEPIC[k] + '-wide.jpg?v=2', ROOT).href;
+    if (PAGEPIC[k]) return new URL('assets/v2/menu/' + PAGEPIC[k] + '-wide.jpg?v=3', ROOT).href;
     return COVERS[k] ? new URL(COVERS[k], ROOT).href : SCENE[k] ? new URL('assets/v2/thumbs/' + SCENE[k] + '-panel.jpg', ROOT).href : null;
   };
   var peek = null, peekOn = null;
@@ -443,7 +443,7 @@
   var m = document.querySelector('.vmenu > .vm-media'), page = location.pathname.split('/').pop() || 'index.html';
   var PIC = /\/work\/(index\.html)?$/.test(location.pathname) ? 'work' : { 'services.html': 'capabilities', 'studio.html': 'studio', 'contact.html': 'contact' }[page];
   if (!m || !PIC) return;
-  var src = new URL('assets/v2/menu/' + PIC + '-wide.jpg?v=2', document.querySelector('link[rel=stylesheet][href*="v2.css"]').href.replace(/assets\/v2\.css.*$/, '')).href;
+  var src = new URL('assets/v2/menu/' + PIC + '-wide.jpg?v=3', document.querySelector('link[rel=stylesheet][href*="v2.css"]').href.replace(/assets\/v2\.css.*$/, '')).href;
   document.body.classList.add('k-pic'); document.body.dataset.menuPic = src;
   var put = function () { m.style.setProperty('--shot', 'url("' + src + '")'); m.classList.add('own'); };
   put(); var b = document.getElementById('vMenuBtn');
