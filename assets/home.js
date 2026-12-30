@@ -143,7 +143,7 @@ WORK.forEach((p) => {
 // Hovering it, as on metalab.com: the screen turns to our ember gradient, the title reads "All work", a short
 // line sits at the top and a tall card on the right shows the wall of our clients' logos. Clicking grows that
 // card to the full screen; it then slides away to show the All work page (v2.js, html.pt-slide).
-const ALL = { id:'all', href:'work/index.html', img:'assets/v2/menu/work-card-wide.jpg' };
+const ALL = { id:'all', href:'work/index.html', img:'assets/v2/menu/work-card-wide.jpg?v=3' };
 { const el = document.createElement('section');
   el.className = 'cs L1 cs-all'; el.id = 'cs-all'; el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `<div class="bg"></div><div class="panel" style="background-image:url('${ALL.img}')"></div>
