@@ -338,3 +338,17 @@ body.k-pic .vpt { transition: inset .6s cubic-bezier(.6,0,.3,1), border-radius .
 
 /* No cross-document view transition: it froze the new page for ~120 ms and then jumped (measured). Chrome prerenders the
    next page instead, and each page's first frame already matches the last frame of the one before. */
+
+/* browser bar: every part is sized from the window's own width (full size from 1000px), so it shrinks with the screen on phones */
+.browser .chrome { container-type: inline-size; padding: 0; gap: 0; }
+.browser .chrome > * { --u: min(.1cqw, 1px); }
+.browser .chrome i { flex: none; width: calc(9 * var(--u)); height: calc(9 * var(--u)); margin-right: calc(6 * var(--u)); }
+.browser .chrome i:first-child { margin-left: calc(12 * var(--u)); }
+.browser .chrome span { margin: calc(8 * var(--u)) calc(12 * var(--u)) calc(8 * var(--u)) calc(10 * var(--u)); padding: calc(3 * var(--u)) calc(10 * var(--u)); border-radius: calc(6 * var(--u)); font-size: max(5px, calc(11 * var(--u))); line-height: 1.25; }
+@supports (width: round(1.5px, 1px)) {
+  .browser .chrome i { width: round(calc(9 * var(--u)), 1px); height: round(calc(9 * var(--u)), 1px); }   /* whole pixels keep the dots round */
+}
+@media (max-width: 700px) {
+  .browser, .v2 .chapter .visual.real .browser, .v2 .hero-shot .browser, .v2 .work .shot .browser { border-radius: 6px; }
+  .browser .chrome span { padding-top: calc(3 * var(--u) + .7px); padding-bottom: calc(3 * var(--u) - .3px); }
+}
