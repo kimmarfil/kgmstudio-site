@@ -45,7 +45,7 @@ html.v2 { background: var(--night); scroll-behavior: auto; }
   transition: top .7s var(--out), left .7s var(--out), right .7s var(--out), padding .7s var(--out), background .4s, color .4s, border-radius .7s var(--out); border-radius: 0; }
 .vpill { display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 99px; background: rgba(247, 244, 240, .1); border: 1px solid transparent; color: inherit; font: 300 13px/1 var(--sans); text-decoration: none; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
 .vpill:hover { background: transparent; border-color: currentColor; }
-.vpill.cta { background: var(--ember); color: #fff; }
+.vpill.cta { background: var(--ember); color: var(--night); }
 .vpill.cta:hover { background: var(--cream); color: var(--night); border-color: var(--cream); }
 .vpill .lbl-close, .vmenu-open .vpill .lbl-open { display: none; }
 .vmenu-open .vpill .lbl-close { display: inline; }
@@ -59,7 +59,7 @@ html.v2 { background: var(--night); scroll-behavior: auto; }
 .vnav.gathered .vclock { display: none; }
 .vmenu-open .vnav { color: var(--night); }
 .vmenu-open .vpill { background: rgba(11, 13, 20, .07); }
-.vmenu-open .vpill.cta { background: var(--ember); color: #fff; }
+.vmenu-open .vpill.cta { background: var(--ember); color: var(--night); }
 .vmenu-open .vclock { color: #6B707A; }
 
 /* ---------- menu: the page turns cream, the mark gathers into a tall card ---------- */
