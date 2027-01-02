@@ -6,9 +6,7 @@
 <title>Your GTA home guide | Sample</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Instrument+Sans:ital,wght@0,400..600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts-modern.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="guide.css">
 <link rel="stylesheet" href="guide-themes.css">
@@ -17,8 +15,7 @@
   // Match the design the visitor came from: fonts load before the page paints.
   (function () {
     var t = new URLSearchParams(location.search).get('t');
-    var F = { editorial: 'Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Jost:wght@400;500;600', evening: 'Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600' };
-    if (F[t]) document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=' + F[t] + '&display=swap">');
+    if (t === 'editorial' || t === 'evening') document.write('<link rel="stylesheet" href="fonts-' + t + '.css">');
   })();
 </script>
 </head>
